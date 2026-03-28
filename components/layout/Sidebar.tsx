@@ -61,7 +61,6 @@ const navByRole: Record<UserRole, NavItem[]> = {
     { href: '/orangtua', label: 'Leaderboard', icon: Trophy, exact: true },
     { href: '/orangtua/cari-siswa', label: 'Cari Siswa', icon: Search },
     { href: '/orangtua/laporan', label: 'Laporan', icon: BarChart3 },
-    { href: '/orangtua/profil', label: 'Profil & Password', icon: UserCircle },
   ],
 };
 
