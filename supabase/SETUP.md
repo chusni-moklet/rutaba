@@ -1,36 +1,38 @@
 # TahfidzTrack — Supabase Setup Guide
 
-Jalankan file SQL berikut secara berurutan di **Supabase SQL Editor**:
-
-## Urutan Eksekusi
+## Urutan Eksekusi SQL
 
 ### 1. `setup_complete.sql`
-Schema utama: semua tabel, RLS policies, trigger auth.
-**Jalankan pertama kali saat setup project.**
+Schema utama: semua tabel, RLS, trigger auth.
+**Jalankan pertama kali.**
 
-### 2. `add_kelompok.sql`
-Tabel kelompok tahfidz (many-to-many siswa ↔ kelompok).
+### 2. `migrations.sql`
+Semua fitur tambahan: kelompok, settings, login_log, tasmi, delete_user_function.
 **Jalankan setelah setup_complete.sql.**
-
-### 3. `add_settings.sql`
-Tabel pengaturan sertifikat (kop surat, kepala sekolah).
-**Jalankan setelah add_kelompok.sql.**
-
-### 4. `delete_user_function.sql`
-Function untuk hapus user beserta semua relasinya.
-**Jalankan agar fitur hapus guru berfungsi.**
 
 ---
 
-## Setelah SQL Selesai
+## Setup Akun
 
-1. Buka **Authentication → Sign In / Providers → Email** → matikan "Confirm email"
-2. Buat user di **Authentication → Users → Add user** (centang Auto Confirm):
-   - `admin@tahfidztrack.com` / `password123` → role: admin
-   - `guru@tahfidztrack.com` / `password123` → role: guru
-3. Jalankan query berikut untuk set role:
+1. **Authentication → Sign In / Providers → Email** → matikan "Confirm email"
+2. **Authentication → Users → Add user** (centang Auto Confirm):
+   - `admin@tahfidztrack.com` / `password123`
+   - `guru@tahfidztrack.com` / `password123`
+   - `siswa@tahfidztrack.com` / `password123`
+   - `orangtua@tahfidztrack.com` / `password123`
+
+3. Set role di SQL Editor:
 ```sql
 UPDATE public.users SET role = 'admin', name = 'Admin MTs' WHERE email = 'admin@tahfidztrack.com';
 UPDATE public.users SET role = 'guru', name = 'Ustadz Ahmad' WHERE email = 'guru@tahfidztrack.com';
+UPDATE public.users SET role = 'siswa', name = 'Muhammad Rizki' WHERE email = 'siswa@tahfidztrack.com';
+UPDATE public.users SET role = 'orangtua', name = 'Orang Tua' WHERE email = 'orangtua@tahfidztrack.com';
 ```
-4. Login di `localhost:3000`
+
+## Environment Variables (Vercel / .env.local)
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+SUPABASE_SERVICE_ROLE_KEY=eyJ...
+```
