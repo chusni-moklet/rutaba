@@ -36,7 +36,8 @@ export default async function SiswaProgressPage() {
   const juzMap: Record<number, { ziyadah: number; murajaah: number }> = {};
   for (const h of hafalan ?? []) {
     if (!juzMap[h.juz]) juzMap[h.juz] = { ziyadah: 0, murajaah: 0 };
-    juzMap[h.juz][h.status]++;
+    const status = h.status as 'ziyadah' | 'murajaah';
+    juzMap[h.juz][status]++;
   }
 
   return (

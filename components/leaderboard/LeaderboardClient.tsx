@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
-import { Star } from 'lucide-react';
+import { Star, Trophy } from 'lucide-react';
 
 interface LeaderboardEntry {
   siswa_id: string;
