@@ -3,15 +3,21 @@ import { notFound } from 'next/navigation';
 import { formatDate } from '@/lib/utils';
 import PrintButton from './PrintButton';
 
+const CSS = [
+  '@media print{.no-print{display:none!important}body{margin:0;background:white}@page{size:A4;margin:15mm}.cert-outer{padding:0!important;background:white!important;display:block!important}.cert-scale{transform:none!important;width:100%!important;margin:0!important}.cert-page{box-shadow:none!important;width:100%!important}}',
+  'body{font-family:Georgia,serif}',
+  '.cert-outer{background:#e5e7eb;min-height:100vh;padding:56px 16px 32px;display:flex;justify-content:center;align-items:flex-start}',
+  '.cert-scale{width:794px;transform-origin:top center}',
+  '.cert-page{width:794px;background:white;box-shadow:0 4px 24px rgba(0,0,0,.12);padding:40px}',
+  '@media(max-width:860px){.cert-scale{transform:scale(.52);margin-bottom:-380px}}',
+  '@media(max-width:500px){.cert-scale{transform:scale(.38);margin-bottom:-492px}}',
+].join('');
+
 export default async function SertifikatPage({ params }: { params: { siswaId: string } }) {
   const supabase = await createClient();
 
   const { data: siswa } = await supabase
-    .from('siswa')
-    .select('*, kelas(nama_kelas, sekolah(nama_sekolah))')
-    .eq('id', params.siswaId)
-    .single();
-
+    .from('siswa').select('*, kelas(nama_kelas)').eq('id', params.siswaId).single();
   if (!siswa) notFound();
 
   const [hafalanRes, badgesRes, poinRes, targetRes, kelompokRes, settingsRes] = await Promise.all([
@@ -28,229 +34,184 @@ export default async function SertifikatPage({ params }: { params: { siswaId: st
   const totalPoin = (poinRes.data ?? []).reduce((s, p) => s + p.jumlah, 0);
   const target = targetRes.data;
   const settings = settingsRes.data;
-
-  // Guru pembimbing dari kelompok
   const kelompok = kelompokRes.data?.kelompok as any;
   const namaGuru = kelompok?.guru?.name ?? 'Ustadz / Ustadzah';
   const namaKelompok = kelompok?.nama_kelompok ?? '';
-
   const uniqueJuz = new Set(hafalan.filter(h => h.status === 'ziyadah').map(h => h.juz)).size;
   const ziyadahCount = hafalan.filter(h => h.status === 'ziyadah').length;
   const murajaahCount = hafalan.filter(h => h.status === 'murajaah').length;
   const progressPct = Math.min((uniqueJuz / (target?.target_juz ?? 30)) * 100, 100).toFixed(1);
-
-  // Hitung nilai rata-rata
   const scores = hafalan.map(h => {
     const p = Array.isArray(h.penilaian) ? (h.penilaian as any[])[0] : h.penilaian as any;
-    if (!p?.tajwid) return null;
-    return (p.tajwid + p.makhraj + p.kelancaran + p.adab) / 4;
+    return p?.tajwid ? (p.tajwid + p.makhraj + p.kelancaran + p.adab) / 4 : null;
   }).filter((s): s is number => s !== null);
   const avgScore = scores.length > 0 ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : '-';
-
-  // Data kop surat dari settings
   const namaSekolah = settings?.nama_sekolah ?? 'MTs MUHAMMADIYAH 1 MALANG';
   const alamatSekolah = settings?.alamat_sekolah ?? '';
   const kopTambahan = settings?.kop_tambahan ?? '';
   const namaKepala = settings?.nama_kepala_sekolah ?? '';
   const nipKepala = settings?.nip_kepala_sekolah ?? '';
-
   const kelas = (siswa.kelas as any);
-  const sekolah = namaSekolah;
 
   return (
     <>
-      {/* Print button - tidak ikut tercetak */}
       <PrintButton namaSiswa={siswa.nama} />
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div className="cert-outer">
+        <div className="cert-scale">
+          <div className="cert-page">
 
-      <style dangerouslySetInnerHTML={{ __html: `
-        @media print {
-          .no-print { display: none !important; }
-          body { margin: 0; }
-          @page { size: A4; margin: 15mm; }
-        }
-        body { font-family: 'Georgia', serif; background: white; }
-      `}} />
-
-      {/* Halaman Sertifikat */}
-      <div className="max-w-[794px] mx-auto bg-white min-h-screen p-8">
-
-        {/* Header */}
-        <div className="text-center border-b-4 pb-6 mb-6" style={{ borderColor: '#1b2a4a' }}>
-          <div className="flex items-center justify-center gap-4 mb-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Logo" className="w-16 h-16 object-cover rounded-full" />
-            <div className="text-left">
-              <h1 className="text-xl font-bold" style={{ color: '#1b2a4a' }}>
-                {namaSekolah}
-              </h1>
-              {alamatSekolah && <p className="text-sm text-gray-600">{alamatSekolah}</p>}
-              {kopTambahan && <p className="text-xs text-gray-500">{kopTambahan}</p>}
-            </div>
-          </div>
-          <div className="mt-3 py-2 rounded-lg" style={{ backgroundColor: '#fdf018' }}>
-            <h2 className="text-2xl font-bold tracking-widest" style={{ color: '#1b2a4a' }}>
-              LAPORAN HAFALAN AL-QURAN
-            </h2>
-          </div>
-        </div>
-
-        {/* Identitas Siswa */}
-        <div className="mb-6 p-4 rounded-xl border-2" style={{ borderColor: '#1b2a4a', backgroundColor: '#f8f9fa' }}>
-          <h3 className="font-bold text-lg mb-3" style={{ color: '#1b2a4a' }}>Data Siswa</h3>
-          <div className="grid grid-cols-2 gap-2 text-sm">
-            {[
-              ['Nama Lengkap', siswa.nama],
-              ['Kelompok', namaKelompok || '-'],
-              ['Kelas', kelas?.nama_kelas ?? '-'],
-              ['Tanggal Cetak', formatDate(new Date())],
-            ].map(([label, value]) => (
-              <div key={label} className="flex gap-2">
-                <span className="text-gray-500 w-32 flex-shrink-0">{label}</span>
-                <span className="font-semibold text-gray-900">: {value}</span>
+            {/* Header */}
+            <div style={{ textAlign: 'center', borderBottom: '4px solid #1b2a4a', paddingBottom: 24, marginBottom: 24 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, marginBottom: 12 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo.png" alt="Logo" style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover' }} />
+                <div style={{ textAlign: 'left' }}>
+                  <h1 style={{ fontSize: 20, fontWeight: 'bold', color: '#1b2a4a', margin: 0 }}>{namaSekolah}</h1>
+                  {alamatSekolah && <p style={{ fontSize: 14, color: '#4b5563', margin: '2px 0 0' }}>{alamatSekolah}</p>}
+                  {kopTambahan && <p style={{ fontSize: 12, color: '#6b7280', margin: '2px 0 0' }}>{kopTambahan}</p>}
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Ringkasan Hafalan */}
-        <div className="mb-6">
-          <h3 className="font-bold text-lg mb-3" style={{ color: '#1b2a4a' }}>Ringkasan Hafalan</h3>
-          <div className="grid grid-cols-4 gap-3">
-            {[
-              { label: 'Juz Selesai', value: `${uniqueJuz}`, sub: `dari ${target?.target_juz ?? 30} juz` },
-              { label: 'Total Setoran', value: `${hafalan.length}`, sub: 'kali setoran' },
-              { label: 'Nilai Rata-rata', value: avgScore, sub: 'dari 5.0' },
-              { label: 'Total Poin', value: `${totalPoin}`, sub: 'poin earned' },
-            ].map(item => (
-              <div key={item.label} className="text-center p-3 rounded-xl border-2" style={{ borderColor: '#fdf018', backgroundColor: '#fefdb0' }}>
-                <p className="text-2xl font-bold" style={{ color: '#1b2a4a' }}>{item.value}</p>
-                <p className="text-xs font-semibold text-gray-700 mt-0.5">{item.label}</p>
-                <p className="text-xs text-gray-500">{item.sub}</p>
+              <div style={{ backgroundColor: '#fdf018', borderRadius: 8, padding: '8px 0' }}>
+                <h2 style={{ fontSize: 22, fontWeight: 'bold', color: '#1b2a4a', margin: 0, letterSpacing: 2 }}>
+                  LAPORAN HAFALAN AL-QURAN
+                </h2>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Progress Bar */}
-        <div className="mb-6">
-          <div className="flex justify-between text-sm mb-1">
-            <span className="font-semibold" style={{ color: '#1b2a4a' }}>Progress Hafalan</span>
-            <span className="font-bold" style={{ color: '#1b2a4a' }}>{progressPct}%</span>
-          </div>
-          <div className="w-full bg-gray-200 rounded-full h-5 border border-gray-300">
-            <div
-              className="h-5 rounded-full flex items-center justify-end pr-2"
-              style={{ width: `${progressPct}%`, backgroundColor: '#fdf018', minWidth: '2rem' }}
-            >
-              <span className="text-xs font-bold" style={{ color: '#1b2a4a' }}>{uniqueJuz}/{target?.target_juz ?? 30}</span>
             </div>
-          </div>
-        </div>
 
-        {/* Statistik Setoran */}
-        <div className="mb-6 grid grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl border" style={{ borderColor: '#fdf018', backgroundColor: '#fefdb0' }}>
-            <p className="text-sm text-gray-600">Ziyadah (Hafalan Baru)</p>
-            <p className="text-3xl font-bold mt-1" style={{ color: '#1b2a4a' }}>{ziyadahCount}</p>
-            <p className="text-xs text-gray-500">setoran</p>
-          </div>
-          <div className="p-4 rounded-xl border border-blue-200 bg-blue-50">
-            <p className="text-sm text-gray-600">Murajaah (Pengulangan)</p>
-            <p className="text-3xl font-bold text-blue-700 mt-1">{murajaahCount}</p>
-            <p className="text-xs text-gray-500">setoran</p>
-          </div>
-        </div>
-
-        {/* Badge */}
-        {badges.length > 0 && (
-          <div className="mb-6">
-            <h3 className="font-bold text-lg mb-3" style={{ color: '#1b2a4a' }}>Pencapaian & Badge</h3>
-            <div className="flex flex-wrap gap-2">
-              {badges.map(b => (
-                <span key={b.id} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border-2"
-                  style={{ borderColor: '#fdf018', backgroundColor: '#fefdb0', color: '#1b2a4a' }}>
-                  {b.icon} {b.nama}
-                </span>
-              ))}
+            {/* Data Siswa */}
+            <div style={{ marginBottom: 24, padding: 16, borderRadius: 12, border: '2px solid #1b2a4a', backgroundColor: '#f8f9fa' }}>
+              <h3 style={{ fontWeight: 'bold', fontSize: 18, color: '#1b2a4a', marginBottom: 12 }}>Data Siswa</h3>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: 14 }}>
+                {[['Nama Lengkap', siswa.nama], ['Kelompok', namaKelompok || '-'], ['Kelas', kelas?.nama_kelas ?? '-'], ['Tanggal Cetak', formatDate(new Date())]].map(([l, v]) => (
+                  <div key={l} style={{ display: 'flex', gap: 8 }}>
+                    <span style={{ color: '#6b7280', width: 120, flexShrink: 0 }}>{l}</span>
+                    <span style={{ fontWeight: 600, color: '#111827' }}>: {v}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
 
-        {/* Riwayat 10 setoran terakhir */}
-        <div className="mb-6">
-          <h3 className="font-bold text-lg mb-3" style={{ color: '#1b2a4a' }}>
-            Riwayat Setoran Terbaru (10 Terakhir)
-          </h3>
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr style={{ backgroundColor: '#1b2a4a', color: '#fdf018' }}>
-                <th className="py-2 px-3 text-left rounded-tl-lg">Tanggal</th>
-                <th className="py-2 px-3 text-left">Surah</th>
-                <th className="py-2 px-3 text-left">Ayat</th>
-                <th className="py-2 px-3 text-left">Juz</th>
-                <th className="py-2 px-3 text-left">Jenis</th>
-                <th className="py-2 px-3 text-left rounded-tr-lg">Nilai</th>
-              </tr>
-            </thead>
-            <tbody>
-              {hafalan.slice(0, 10).map((h, i) => {
-                const raw = h.penilaian;
-                const p = Array.isArray(raw) ? (raw as any[])[0] : raw as any;
-                const avg = p?.tajwid != null
-                  ? ((p.tajwid + p.makhraj + p.kelancaran + p.adab) / 4).toFixed(1)
-                  : '-';
-                return (
-                  <tr key={h.id} style={{ backgroundColor: i % 2 === 0 ? '#fafafa' : 'white' }}>
-                    <td className="py-2 px-3 border-b border-gray-100">{formatDate(h.tanggal)}</td>
-                    <td className="py-2 px-3 border-b border-gray-100 font-medium">{h.surah}</td>
-                    <td className="py-2 px-3 border-b border-gray-100">{h.ayat_start}–{h.ayat_end}</td>
-                    <td className="py-2 px-3 border-b border-gray-100">Juz {h.juz}</td>
-                    <td className="py-2 px-3 border-b border-gray-100">
-                      <span className="px-2 py-0.5 rounded-full text-xs font-medium"
-                        style={h.status === 'ziyadah'
-                          ? { backgroundColor: '#fdf018', color: '#1b2a4a' }
-                          : { backgroundColor: '#1b2a4a', color: '#fdf018' }}>
-                        {h.status === 'ziyadah' ? 'Ziyadah' : 'Murajaah'}
-                      </span>
-                    </td>
-                    <td className="py-2 px-3 border-b border-gray-100 font-semibold"
-                      style={{ color: avg !== '-' ? '#1b2a4a' : '#9CA3AF' }}>
-                      {avg}
-                    </td>
+            {/* Ringkasan */}
+            <div style={{ marginBottom: 24 }}>
+              <h3 style={{ fontWeight: 'bold', fontSize: 18, color: '#1b2a4a', marginBottom: 12 }}>Ringkasan Hafalan</h3>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 12 }}>
+                {[
+                  { l: 'Juz Selesai', v: String(uniqueJuz), s: `dari ${target?.target_juz ?? 30} juz` },
+                  { l: 'Total Setoran', v: String(hafalan.length), s: 'kali setoran' },
+                  { l: 'Nilai Rata-rata', v: avgScore, s: 'dari 5.0' },
+                  { l: 'Total Poin', v: String(totalPoin), s: 'poin earned' },
+                ].map(item => (
+                  <div key={item.l} style={{ textAlign: 'center', padding: 12, borderRadius: 12, border: '2px solid #fdf018', backgroundColor: '#fefdb0' }}>
+                    <p style={{ fontSize: 24, fontWeight: 'bold', color: '#1b2a4a', margin: 0 }}>{item.v}</p>
+                    <p style={{ fontSize: 11, fontWeight: 600, color: '#374151', margin: '2px 0 0' }}>{item.l}</p>
+                    <p style={{ fontSize: 11, color: '#6b7280', margin: 0 }}>{item.s}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Progress */}
+            <div style={{ marginBottom: 24 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, marginBottom: 4 }}>
+                <span style={{ fontWeight: 600, color: '#1b2a4a' }}>Progress Hafalan</span>
+                <span style={{ fontWeight: 'bold', color: '#1b2a4a' }}>{progressPct}%</span>
+              </div>
+              <div style={{ width: '100%', backgroundColor: '#e5e7eb', borderRadius: 9999, height: 20, border: '1px solid #d1d5db' }}>
+                <div style={{ width: `${progressPct}%`, backgroundColor: '#fdf018', height: 20, borderRadius: 9999, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', paddingRight: 8, minWidth: 32 }}>
+                  <span style={{ fontSize: 11, fontWeight: 'bold', color: '#1b2a4a' }}>{uniqueJuz}/{target?.target_juz ?? 30}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Statistik */}
+            <div style={{ marginBottom: 24, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+              <div style={{ padding: 16, borderRadius: 12, border: '1px solid #fdf018', backgroundColor: '#fefdb0' }}>
+                <p style={{ fontSize: 14, color: '#4b5563' }}>Ziyadah (Hafalan Baru)</p>
+                <p style={{ fontSize: 30, fontWeight: 'bold', color: '#1b2a4a', margin: '4px 0 0' }}>{ziyadahCount}</p>
+                <p style={{ fontSize: 12, color: '#6b7280' }}>setoran</p>
+              </div>
+              <div style={{ padding: 16, borderRadius: 12, border: '1px solid #bfdbfe', backgroundColor: '#eff6ff' }}>
+                <p style={{ fontSize: 14, color: '#4b5563' }}>Murajaah (Pengulangan)</p>
+                <p style={{ fontSize: 30, fontWeight: 'bold', color: '#1d4ed8', margin: '4px 0 0' }}>{murajaahCount}</p>
+                <p style={{ fontSize: 12, color: '#6b7280' }}>setoran</p>
+              </div>
+            </div>
+
+            {/* Badge */}
+            {badges.length > 0 && (
+              <div style={{ marginBottom: 24 }}>
+                <h3 style={{ fontWeight: 'bold', fontSize: 18, color: '#1b2a4a', marginBottom: 12 }}>Pencapaian & Badge</h3>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {badges.map(b => (
+                    <span key={b.id} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 9999, fontSize: 14, fontWeight: 500, border: '2px solid #fdf018', backgroundColor: '#fefdb0', color: '#1b2a4a' }}>
+                      {b.icon} {b.nama}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Riwayat */}
+            <div style={{ marginBottom: 24 }}>
+              <h3 style={{ fontWeight: 'bold', fontSize: 18, color: '#1b2a4a', marginBottom: 12 }}>Riwayat Setoran Terbaru (10 Terakhir)</h3>
+              <table style={{ width: '100%', fontSize: 13, borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ backgroundColor: '#1b2a4a', color: '#fdf018' }}>
+                    {['Tanggal', 'Surah', 'Ayat', 'Juz', 'Jenis', 'Nilai'].map(h => (
+                      <th key={h} style={{ padding: '8px 12px', textAlign: 'left' }}>{h}</th>
+                    ))}
                   </tr>
-                );
-              })}
-              {hafalan.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="py-4 text-center text-gray-400">Belum ada setoran</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+                </thead>
+                <tbody>
+                  {hafalan.slice(0, 10).map((h, i) => {
+                    const raw = h.penilaian;
+                    const p = Array.isArray(raw) ? (raw as any[])[0] : raw as any;
+                    const avg = p?.tajwid != null ? ((p.tajwid + p.makhraj + p.kelancaran + p.adab) / 4).toFixed(1) : '-';
+                    return (
+                      <tr key={h.id} style={{ backgroundColor: i % 2 === 0 ? '#fafafa' : 'white' }}>
+                        <td style={{ padding: '8px 12px', borderBottom: '1px solid #f3f4f6' }}>{formatDate(h.tanggal)}</td>
+                        <td style={{ padding: '8px 12px', borderBottom: '1px solid #f3f4f6', fontWeight: 500 }}>{h.surah}</td>
+                        <td style={{ padding: '8px 12px', borderBottom: '1px solid #f3f4f6' }}>{h.ayat_start}–{h.ayat_end}</td>
+                        <td style={{ padding: '8px 12px', borderBottom: '1px solid #f3f4f6' }}>Juz {h.juz}</td>
+                        <td style={{ padding: '8px 12px', borderBottom: '1px solid #f3f4f6' }}>
+                          <span style={{ padding: '2px 8px', borderRadius: 9999, fontSize: 11, fontWeight: 500, ...(h.status === 'ziyadah' ? { backgroundColor: '#fdf018', color: '#1b2a4a' } : { backgroundColor: '#1b2a4a', color: '#fdf018' }) }}>
+                            {h.status === 'ziyadah' ? 'Ziyadah' : 'Murajaah'}
+                          </span>
+                        </td>
+                        <td style={{ padding: '8px 12px', borderBottom: '1px solid #f3f4f6', fontWeight: 600, color: avg !== '-' ? '#1b2a4a' : '#9ca3af' }}>{avg}</td>
+                      </tr>
+                    );
+                  })}
+                  {hafalan.length === 0 && (
+                    <tr><td colSpan={6} style={{ padding: 16, textAlign: 'center', color: '#9ca3af' }}>Belum ada setoran</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
 
-        {/* Footer / Tanda Tangan */}
-        <div className="mt-8 pt-6 border-t-2" style={{ borderColor: '#1b2a4a' }}>
-          <div className="grid grid-cols-2 gap-8">
-            <div className="text-center">
-              <p className="text-sm text-gray-600 mb-16">Mengetahui,</p>
-              <div className="border-b border-gray-400 mb-1" />
-              <p className="text-sm font-semibold text-gray-800">
-                {namaKepala || '( _________________________ )'}
+            {/* Tanda Tangan */}
+            <div style={{ marginTop: 32, paddingTop: 24, borderTop: '2px solid #1b2a4a' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
+                <div style={{ textAlign: 'center' }}>
+                  <p style={{ fontSize: 14, color: '#4b5563', marginBottom: 64 }}>Mengetahui,</p>
+                  <div style={{ borderBottom: '1px solid #9ca3af', marginBottom: 4 }} />
+                  <p style={{ fontSize: 14, fontWeight: 600, color: '#1f2937' }}>{namaKepala || '( _________________________ )'}</p>
+                  {nipKepala && <p style={{ fontSize: 12, color: '#6b7280' }}>NIP: {nipKepala}</p>}
+                </div>
+                <div style={{ textAlign: 'center' }}>
+                  <p style={{ fontSize: 14, color: '#4b5563', marginBottom: 64 }}>Guru Pembimbing,</p>
+                  <div style={{ borderBottom: '1px solid #9ca3af', marginBottom: 4 }} />
+                  <p style={{ fontSize: 14, fontWeight: 600, color: '#1f2937' }}>{namaGuru}</p>
+                </div>
+              </div>
+              <p style={{ textAlign: 'center', fontSize: 12, color: '#9ca3af', marginTop: 24 }}>
+                Dicetak pada {formatDate(new Date())} · TahfidzTrack — {namaSekolah}
               </p>
-              {nipKepala && <p className="text-xs text-gray-500">NIP: {nipKepala}</p>}
             </div>
-            <div className="text-center">
-              <p className="text-sm text-gray-600 mb-16">Guru Pembimbing,</p>
-              <div className="border-b border-gray-400 mb-1" />
-              <p className="text-sm font-semibold text-gray-800">{namaGuru}</p>
-            </div>
-          </div>
-          <p className="text-center text-xs text-gray-400 mt-6">
-            Dicetak pada {formatDate(new Date())} · TahfidzTrack — {sekolah}
-          </p>
-        </div>
 
+          </div>
+        </div>
       </div>
     </>
   );

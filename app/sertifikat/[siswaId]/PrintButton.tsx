@@ -6,7 +6,6 @@ interface Props {
 
 export default function PrintButton({ namaSiswa }: Props) {
   function handlePrint() {
-    // Set judul dokumen agar nama file PDF sesuai
     const originalTitle = document.title;
     document.title = `Laporan Hafalan - ${namaSiswa}`;
     window.print();
@@ -14,19 +13,24 @@ export default function PrintButton({ namaSiswa }: Props) {
   }
 
   return (
-    <div className="no-print fixed top-4 right-4 z-50 flex gap-2">
-      <button
-        onClick={handlePrint}
-        className="px-5 py-2 rounded-lg font-semibold text-sm shadow-lg"
-        style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}
-      >
-        🖨️ Download / Print PDF
-      </button>
+    <div className="no-print sticky top-0 z-50 flex items-center justify-between px-4 py-3 shadow-md"
+      style={{ backgroundColor: '#1b2a4a' }}>
       <button
         onClick={() => window.history.back()}
-        className="px-4 py-2 rounded-lg text-sm bg-white border border-gray-300 text-gray-700 shadow"
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium"
+        style={{ backgroundColor: '#2C3E6B', color: '#fdf018' }}
       >
         ← Kembali
+      </button>
+      <span className="text-xs font-medium truncate mx-3" style={{ color: '#8FA3C8' }}>
+        {namaSiswa}
+      </span>
+      <button
+        onClick={handlePrint}
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold"
+        style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}
+      >
+        🖨️ <span className="hidden sm:inline">Download / </span>Print PDF
       </button>
     </div>
   );
