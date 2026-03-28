@@ -175,8 +175,8 @@ export default async function SertifikatPage({ params }: { params: { siswaId: st
                         <td style={{ padding: '8px 12px', borderBottom: '1px solid #f3f4f6' }}>{h.ayat_start}–{h.ayat_end}</td>
                         <td style={{ padding: '8px 12px', borderBottom: '1px solid #f3f4f6' }}>Juz {h.juz}</td>
                         <td style={{ padding: '8px 12px', borderBottom: '1px solid #f3f4f6' }}>
-                          <span style={{ padding: '2px 8px', borderRadius: 9999, fontSize: 11, fontWeight: 500, ...(h.status === 'ziyadah' ? { backgroundColor: '#fdf018', color: '#1b2a4a' } : { backgroundColor: '#1b2a4a', color: '#fdf018' }) }}>
-                            {h.status === 'ziyadah' ? 'Ziyadah' : 'Murajaah'}
+                          <span style={{ padding: '2px 8px', borderRadius: 9999, fontSize: 11, fontWeight: 500, ...(h.status === 'ziyadah' ? { backgroundColor: '#fdf018', color: '#1b2a4a' } : h.status === 'tasmi' ? { backgroundColor: '#7c3aed', color: 'white' } : { backgroundColor: '#1b2a4a', color: '#fdf018' }) }}>
+                            {h.status === 'ziyadah' ? 'Ziyadah' : h.status === 'tasmi' ? "Tasmi'" : 'Murajaah'}
                           </span>
                         </td>
                         <td style={{ padding: '8px 12px', borderBottom: '1px solid #f3f4f6', fontWeight: 600, color: avg !== '-' ? '#1b2a4a' : '#9ca3af' }}>{avg}</td>

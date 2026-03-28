@@ -7,17 +7,13 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatDate(date: string | Date) {
   return new Intl.DateTimeFormat('id-ID', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
+    day: 'numeric', month: 'long', year: 'numeric',
   }).format(new Date(date));
 }
 
 export function formatDateShort(date: string | Date) {
   return new Intl.DateTimeFormat('id-ID', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
+    day: '2-digit', month: '2-digit', year: 'numeric',
   }).format(new Date(date));
 }
 
@@ -41,10 +37,28 @@ export function getScoreLabel(score: number) {
 }
 
 export function getProgressPercentage(totalAyat: number) {
-  // Total ayat in Quran is 6236
   return Math.min((totalAyat / 6236) * 100, 100).toFixed(1);
 }
 
 export function getJuzProgress(juzCompleted: number) {
   return Math.min((juzCompleted / 30) * 100, 100).toFixed(1);
+}
+
+// Helper untuk label dan style status hafalan
+export function getStatusLabel(status: string) {
+  const map: Record<string, string> = {
+    ziyadah: 'Ziyadah',
+    murajaah: 'Murajaah',
+    tasmi: "Tasmi'",
+  };
+  return map[status] ?? status;
+}
+
+export function getStatusStyle(status: string): React.CSSProperties {
+  const map: Record<string, React.CSSProperties> = {
+    ziyadah: { backgroundColor: '#fdf018', color: '#1b2a4a' },
+    murajaah: { backgroundColor: '#1b2a4a', color: '#fdf018' },
+    tasmi: { backgroundColor: '#7c3aed', color: '#ffffff' },
+  };
+  return map[status] ?? { backgroundColor: '#e5e7eb', color: '#374151' };
 }

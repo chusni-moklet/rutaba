@@ -58,8 +58,10 @@ export async function createHafalan(data: {
 
   if (penilaianError) return { error: penilaianError.message };
 
-  // Add poin
-  const poin = data.status === 'ziyadah' ? POIN_PER_SETORAN : POIN_PER_MURAJAAH;
+  // Add poin — tasmi dapat poin lebih besar
+  const poin = data.status === 'ziyadah' ? POIN_PER_SETORAN
+    : data.status === 'tasmi' ? POIN_PER_SETORAN * 2
+    : POIN_PER_MURAJAAH;
   await supabase.from('poin').insert({
     siswa_id: data.siswa_id,
     jumlah: poin,

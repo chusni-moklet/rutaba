@@ -1,5 +1,5 @@
 export type UserRole = 'superadmin' | 'admin' | 'guru' | 'siswa' | 'orangtua';
-export type HafalanStatus = 'ziyadah' | 'murajaah';
+export type HafalanStatus = 'ziyadah' | 'murajaah' | 'tasmi';
 
 export interface User {
   id: string;

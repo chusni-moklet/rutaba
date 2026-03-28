@@ -96,7 +96,7 @@ function buildWeeklyData(hafalan: any[]) {
     const key = formatDateShort(weekStart);
 
     if (!weeks[key]) weeks[key] = { ziyadah: 0, murajaah: 0 };
-    weeks[key][h.status as 'ziyadah' | 'murajaah']++;
+    if(h.status === 'ziyadah' || h.status === 'tasmi') weeks[key].ziyadah++; else weeks[key].murajaah++;
   }
 
   return Object.entries(weeks)

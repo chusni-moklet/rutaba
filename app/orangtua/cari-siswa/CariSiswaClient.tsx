@@ -243,8 +243,8 @@ export default function CariSiswaClient() {
                       <div key={h.id} className="flex items-center justify-between p-3 rounded-lg bg-gray-50">
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="text-xs px-2 py-0.5 rounded-full font-medium flex-shrink-0"
-                            style={h.status === 'ziyadah' ? { backgroundColor: '#fdf018', color: '#1b2a4a' } : { backgroundColor: '#1b2a4a', color: '#fdf018' }}>
-                            {h.status === 'ziyadah' ? 'Z' : 'M'}
+                            style={h.status === 'ziyadah' ? { backgroundColor: '#fdf018', color: '#1b2a4a' } : h.status === 'tasmi' ? { backgroundColor: '#7c3aed', color: 'white' } : { backgroundColor: '#1b2a4a', color: '#fdf018' }}>
+                            {h.status === 'ziyadah' ? 'Z' : h.status === 'tasmi' ? 'T' : 'M'}
                           </span>
                           <div className="min-w-0">
                             <p className="text-sm font-medium text-gray-900 truncate">{h.surah}</p>

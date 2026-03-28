@@ -19,7 +19,7 @@ const schema = z.object({
   surah_number: z.coerce.number().optional(),
   ayat_start: z.coerce.number().min(1),
   ayat_end: z.coerce.number().min(1),
-  status: z.enum(['ziyadah', 'murajaah']),
+  status: z.enum(['ziyadah', 'murajaah', 'tasmi']),
   tanggal: z.string().min(1),
   tajwid: z.coerce.number().min(1).max(5),
   makhraj: z.coerce.number().min(1).max(5),
@@ -140,6 +140,7 @@ export default function SetoranForm({ siswaList, onSuccess }: SetoranFormProps) 
           options={[
             { value: 'ziyadah', label: 'Ziyadah (Hafalan Baru)' },
             { value: 'murajaah', label: 'Murajaah (Pengulangan)' },
+            { value: 'tasmi', label: "Tasmi' (Ujian Hafalan)" },
           ]}
           {...register('status')}
         />

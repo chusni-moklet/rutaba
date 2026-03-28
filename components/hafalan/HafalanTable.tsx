@@ -52,8 +52,8 @@ export default function HafalanTable({ data, showSiswa = false }: HafalanTablePr
                 <td className="py-3 px-4 text-gray-600">{h.ayat_start}–{h.ayat_end}</td>
                 <td className="py-3 px-4 text-gray-600">Juz {h.juz}</td>
                 <td className="py-3 px-4">
-                  <Badge variant={h.status === 'ziyadah' ? 'yellow' : 'navy'}>
-                    {h.status === 'ziyadah' ? 'Ziyadah' : 'Murajaah'}
+                  <Badge variant={h.status === 'ziyadah' ? 'yellow' : h.status === 'tasmi' ? 'navy' : 'navy'}>
+                    {h.status === 'ziyadah' ? 'Ziyadah' : h.status === 'tasmi' ? "Tasmi'" : 'Murajaah'}
                   </Badge>
                 </td>
                 <td className="py-3 px-4">
