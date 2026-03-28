@@ -1,7 +1,7 @@
 # TahfidzTrack — MTs Muhammadiyah 1 Malang
 
 Platform monitoring hafalan Al-Quran untuk MTs Muhammadiyah 1 Malang (MATSAMUTU).
-
+ 
 ## Stack  
  
 - **Next.js 14** (App Router + Server Actions)
