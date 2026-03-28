@@ -51,7 +51,6 @@ export default async function SiswaDashboard() {
         </div>
         <Link
           href={`/sertifikat/${siswa.id}`}
-          target="_blank"
           className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold flex-shrink-0"
           style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}
         >
