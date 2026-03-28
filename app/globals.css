@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  .page-header {
+    @apply mb-6;
+  }
+  .page-title {
+    @apply text-2xl font-bold text-gray-900;
+  }
+  .page-subtitle {
+    @apply text-sm text-gray-500 mt-1;
+  }
+  .btn-brand {
+    @apply bg-[#fdf018] hover:bg-[#d4c800] text-[#1b2a4a] font-semibold;
+  }
+  .btn-navy {
+    @apply bg-[#1b2a4a] hover:bg-[#2C3E6B] text-[#fdf018] font-semibold;
+  }
+}
