@@ -9,7 +9,7 @@ Platform monitoring hafalan Al-Quran untuk MTs Muhammadiyah 1 Malang (MATSAMUTU)
 - **Tailwind CSS**
 - **Recharts** (visualisasi)
 - **React Hook Form + Zod** (validasi form)
-
+ 
 ## Setup
 
 ### 1. Install dependencies
