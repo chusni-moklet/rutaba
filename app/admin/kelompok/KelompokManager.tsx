@@ -125,8 +125,8 @@ export default function KelompokManager({ initialKelompok, siswaList, guruList }
   );
 
   // Daftar kelas unik untuk filter — diurutkan natural
-  const kelasOptions = [...new Set(siswaList.map(s => (s.kelas as any)?.nama_kelas).filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+  const kelasOptions = Array.from(new Set(siswaList.map((s: any) => s.kelas?.nama_kelas).filter(Boolean)))
+    .sort((a: any, b: any) => a.localeCompare(b, 'id', { numeric: true }));
 
   return (
     <>
