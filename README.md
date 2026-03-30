@@ -3,7 +3,7 @@
 Platform monitoring hafalan Al-Quran untuk MTs Muhammadiyah 1 Malang (MATSAMUTU).
   
 ## Stack   
- 
+  
 - **Next.js 14** (App Router + Server Actions)
 - **Supabase** (Auth + PostgreSQL + Realtime)
 - **Tailwind CSS**
