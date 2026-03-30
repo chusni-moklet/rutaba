@@ -7,38 +7,38 @@ import { createClient } from '@/lib/supabase/server';
 
 export default async function AdminDashboard() {
   const supabase = await createClient();
-  const stats = await getDashboardStats();
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: profile } = await supabase.from('users').select('role').eq('id', user!.id).single();
+  const isSuperAdmin = profile?.role === 'superadmin';
 
+  const stats = await getDashboardStats();
   const today = new Date().toISOString().split('T')[0];
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
 
-  const [setoranRes, loginTodayRes, loginWeekRes, loginLogsRes] = await Promise.all([
-    // Setoran hari ini
-    supabase
-      .from('hafalan')
-      .select('*, siswa(nama), penilaian(tajwid, makhraj, kelancaran, adab)')
-      .eq('tanggal', today)
-      .order('created_at', { ascending: false })
-      .limit(5),
+  // Filter login log — admin biasa tidak lihat data superadmin
+  const logFilter = isSuperAdmin
+    ? supabase.from('login_log').select('*').order('logged_in_at', { ascending: false }).limit(10)
+    : supabase.from('login_log').select('*').neq('role', 'superadmin').order('logged_in_at', { ascending: false }).limit(10);
 
-    // Login hari ini
-    supabase
-      .from('login_log')
-      .select('id', { count: 'exact', head: true })
-      .gte('logged_in_at', today),
+  const [setoranRes, loginTodayRes, loginWeekRes, loginLogsRes, loginByRoleRes] = await Promise.all([
+    supabase.from('hafalan').select('*, siswa(nama), penilaian(tajwid,makhraj,kelancaran,adab)')
+      .eq('tanggal', today).order('created_at', { ascending: false }).limit(5),
 
-    // Login 7 hari
-    supabase
-      .from('login_log')
-      .select('id', { count: 'exact', head: true })
-      .gte('logged_in_at', sevenDaysAgo),
+    // Login hari ini — admin tidak hitung superadmin
+    isSuperAdmin
+      ? supabase.from('login_log').select('id', { count: 'exact', head: true }).gte('logged_in_at', today)
+      : supabase.from('login_log').select('id', { count: 'exact', head: true }).gte('logged_in_at', today).neq('role', 'superadmin'),
 
-    // Log terbaru
-    supabase
-      .from('login_log')
-      .select('*')
-      .order('logged_in_at', { ascending: false })
-      .limit(10),
+    isSuperAdmin
+      ? supabase.from('login_log').select('id', { count: 'exact', head: true }).gte('logged_in_at', sevenDaysAgo)
+      : supabase.from('login_log').select('id', { count: 'exact', head: true }).gte('logged_in_at', sevenDaysAgo).neq('role', 'superadmin'),
+
+    logFilter,
+
+    // Login per role hari ini
+    isSuperAdmin
+      ? supabase.from('login_log').select('role').gte('logged_in_at', today)
+      : supabase.from('login_log').select('role').gte('logged_in_at', today).neq('role', 'superadmin'),
   ]);
 
   const recentHafalan = setoranRes.data ?? [];
@@ -46,29 +46,26 @@ export default async function AdminDashboard() {
   const loginWeek = loginWeekRes.count ?? 0;
   const loginLogs = loginLogsRes.data ?? [];
 
-  // Hitung login per role hari ini
-  const { data: loginByRole } = await supabase
-    .from('login_log')
-    .select('role')
-    .gte('logged_in_at', today);
-
-  const roleCount = (loginByRole ?? []).reduce((acc: Record<string, number>, l) => {
+  // Hitung per role — exclude superadmin untuk admin biasa
+  const roleCount = (loginByRoleRes.data ?? []).reduce((acc: Record<string, number>, l) => {
+    if (!isSuperAdmin && l.role === 'superadmin') return acc;
     acc[l.role] = (acc[l.role] ?? 0) + 1;
     return acc;
   }, {});
 
   function formatTime(dt: string) {
     return new Intl.DateTimeFormat('id-ID', {
-      hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short'
+      hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short',
     }).format(new Date(dt));
   }
 
   function getRoleBadge(role: string) {
     const map: Record<string, { label: string; bg: string; color: string }> = {
-      admin:     { label: 'Admin',    bg: '#1b2a4a', color: '#fdf018' },
-      guru:      { label: 'Guru',     bg: '#fdf018', color: '#1b2a4a' },
-      siswa:     { label: 'Siswa',    bg: '#dbeafe', color: '#1e40af' },
-      orangtua:  { label: 'Ortu',     bg: '#dcfce7', color: '#166534' },
+      superadmin: { label: 'Super Admin', bg: '#7c3aed', color: '#ffffff' },
+      admin:      { label: 'Admin',       bg: '#1b2a4a', color: '#fdf018' },
+      guru:       { label: 'Guru',        bg: '#fdf018', color: '#1b2a4a' },
+      siswa:      { label: 'Siswa',       bg: '#dbeafe', color: '#1e40af' },
+      orangtua:   { label: 'Ortu',        bg: '#dcfce7', color: '#166534' },
     };
     const s = map[role] ?? { label: role, bg: '#f3f4f6', color: '#374151' };
     return (
@@ -82,7 +79,7 @@ export default async function AdminDashboard() {
   return (
     <div className="space-y-6">
       <div className="page-header">
-        <h1 className="page-title">Dashboard Admin</h1>
+        <h1 className="page-title">Dashboard {isSuperAdmin ? 'Super Admin' : 'Admin'}</h1>
         <p className="page-subtitle">Selamat datang di TahfidzTrack — {formatDate(new Date())}</p>
       </div>
 
@@ -109,9 +106,7 @@ export default async function AdminDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Setoran hari ini */}
         <Card>
-          <CardHeader>
-            <CardTitle>Setoran Hari Ini</CardTitle>
-          </CardHeader>
+          <CardHeader><CardTitle>Setoran Hari Ini</CardTitle></CardHeader>
           {recentHafalan.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -131,8 +126,10 @@ export default async function AdminDashboard() {
                         <span className="text-xs px-2 py-0.5 rounded-full font-medium"
                           style={h.status === 'ziyadah'
                             ? { backgroundColor: '#fdf018', color: '#1b2a4a' }
+                            : h.status === 'tasmi'
+                            ? { backgroundColor: '#7c3aed', color: 'white' }
                             : { backgroundColor: '#1b2a4a', color: '#fdf018' }}>
-                          {h.status}
+                          {h.status === 'ziyadah' ? 'Ziyadah' : h.status === 'tasmi' ? "Tasmi'" : 'Murajaah'}
                         </span>
                       </td>
                     </tr>
@@ -145,7 +142,7 @@ export default async function AdminDashboard() {
           )}
         </Card>
 
-        {/* Log kunjungan terbaru */}
+        {/* Kunjungan terbaru */}
         <Card>
           <CardHeader>
             <CardTitle>Kunjungan Terbaru</CardTitle>
@@ -153,7 +150,7 @@ export default async function AdminDashboard() {
           </CardHeader>
           {loginLogs.length > 0 ? (
             <div className="space-y-2 max-h-64 overflow-y-auto">
-              {loginLogs.map(log => (
+              {loginLogs.map((log: any) => (
                 <div key={log.id} className="flex items-center justify-between py-2 border-b border-gray-50">
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
@@ -161,15 +158,11 @@ export default async function AdminDashboard() {
                       {(log.name || log.email || '?').charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-gray-900 truncate">
-                        {log.name || log.email}
-                      </p>
+                      <p className="text-sm font-medium text-gray-900 truncate">{log.name || log.email}</p>
                       <p className="text-xs text-gray-400">{formatTime(log.logged_in_at)}</p>
                     </div>
                   </div>
-                  <div className="flex-shrink-0 ml-2">
-                    {getRoleBadge(log.role)}
-                  </div>
+                  <div className="flex-shrink-0 ml-2">{getRoleBadge(log.role)}</div>
                 </div>
               ))}
             </div>
