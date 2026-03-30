@@ -78,3 +78,9 @@ END;
 $$;
 
 GRANT EXECUTE ON FUNCTION public.delete_user_by_id TO authenticated;
+
+-- 6. Kolom sekolah_id di users (relasi admin-sekolah)
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS sekolah_id UUID REFERENCES public.sekolah(id) ON DELETE SET NULL;
+
+-- 7. Unique constraint nama sekolah
+ALTER TABLE public.sekolah ADD CONSTRAINT IF NOT EXISTS sekolah_nama_unique UNIQUE (nama_sekolah);
