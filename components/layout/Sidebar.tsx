@@ -20,6 +20,7 @@ interface NavItem {
 const navByRole: Record<UserRole, NavItem[]> = {
   superadmin: [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
+    { href: '/admin/superadmin', label: 'Super Admin', icon: Settings },
     { href: '/admin/leaderboard', label: 'Leaderboard', icon: Trophy },
     { href: '/admin/sekolah', label: 'Sekolah', icon: School },
     { href: '/admin/kelas', label: 'Kelas', icon: BookMarked },
