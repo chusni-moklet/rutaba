@@ -69,7 +69,7 @@ export default async function SiswaProgressPage() {
               <div className="flex-1 bg-gray-100 rounded-full h-2">
                 <div
                   className="h-2 rounded-full"
-                  style={{ width: `${Math.min((counts.ziyadah / 10) * 100, 100)}%`, backgroundColor: '#fdf018' }}
+                  style={{ width: `${Math.min((counts.ziyadah / 10) * 100, 100)}%`, backgroundColor: '#00BCD4' }}
                 />
               </div>
               <span className="text-xs text-gray-500 w-24 text-right">

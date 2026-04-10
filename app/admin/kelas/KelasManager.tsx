@@ -93,7 +93,7 @@ export default function KelasManager({ initialKelas, sekolahList, siswaList }: K
           const isExpanded = expandedId === kelas.id;
 
           return (
-            <div key={kelas.id} className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:border-[#fdf018] transition-colors">
+            <div key={kelas.id} className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:border-[#00BCD4] transition-colors">
               {/* Header kelas */}
               <div className="p-4">
                 <div className="flex items-start justify-between">
@@ -104,7 +104,7 @@ export default function KelasManager({ initialKelas, sekolahList, siswaList }: K
                     </p>
                     <div className="flex items-center gap-1 mt-2">
                       <Users className="w-3.5 h-3.5 text-gray-400" />
-                      <span className="text-xs font-medium" style={{ color: '#1b2a4a' }}>
+                      <span className="text-xs font-medium" style={{ color: '#0D47A1' }}>
                         {siswaDiKelas.length} siswa
                       </span>
                     </div>
@@ -182,7 +182,7 @@ export default function KelasManager({ initialKelas, sekolahList, siswaList }: K
               options={sekolahList.map(s => ({ value: s.id, label: s.nama_sekolah }))}
             />
           ) : (
-            <div className="p-3 rounded-lg text-sm" style={{ backgroundColor: '#fefdb0', color: '#1b2a4a' }}>
+            <div className="p-3 rounded-lg text-sm" style={{ backgroundColor: '#E0F7FA', color: '#0D47A1' }}>
               Sekolah: <span className="font-semibold">{sekolahList[0]?.nama_sekolah ?? '-'}</span>
             </div>
           )}

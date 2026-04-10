@@ -7,8 +7,8 @@ interface BadgeProps {
 }
 
 const variants = {
-  yellow: 'bg-[#fdf018] text-[#1b2a4a]',
-  navy: 'bg-[#1b2a4a] text-[#fdf018]',
+  yellow: 'bg-[#00BCD4] text-[#0D47A1]',
+  navy: 'bg-[#0D47A1] text-white',
   green: 'bg-green-100 text-green-800',
   blue: 'bg-blue-100 text-blue-800',
   red: 'bg-red-100 text-red-800',

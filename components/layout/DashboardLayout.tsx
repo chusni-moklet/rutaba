@@ -50,12 +50,12 @@ export default function DashboardLayout({ children, role, userName }: DashboardL
           </button>
           <div className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Logo" className="w-7 h-7 rounded-full object-cover" />
+            <img src="/logo.png" alt="Logo Rutaba" className="w-7 h-7 rounded-full object-cover border border-[#00BCD4]" />
             <div>
-              <p className="text-xs font-bold leading-tight" style={{ color: '#1b2a4a' }}>
-                MTs MUHAMMADIYAH 1
+              <p className="text-xs font-bold leading-tight" style={{ color: '#0D47A1' }}>
+                RUTABA SHOHIBUL QUR&apos;AN
               </p>
-              <p className="text-xs text-gray-400">TahfidzTrack</p>
+              <p className="text-xs text-gray-400">Rumah Tahfidz Balita</p>
             </div>
           </div>
         </header>

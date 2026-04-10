@@ -148,10 +148,10 @@ export default function SiswaManager({ initialSiswa, kelasList }: SiswaManagerPr
             <Search className="absolute left-3 top-2.5 w-4 h-4 text-gray-400" />
             <input
               type="text"
-              placeholder="Cari siswa..."
+              placeholder="Cari santri..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fdf018]"
+              className="w-full pl-9 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00BCD4]"
             />
           </div>
           <div className="flex gap-2">
@@ -165,7 +165,7 @@ export default function SiswaManager({ initialSiswa, kelasList }: SiswaManagerPr
             </Button>
             <Button onClick={openCreate} size="sm">
               <Plus className="w-4 h-4" />
-              <span className="hidden sm:inline">Tambah Siswa</span>
+              <span className="hidden sm:inline">Tambah Santri</span>
             </Button>
           </div>
         </div>
@@ -206,7 +206,7 @@ export default function SiswaManager({ initialSiswa, kelasList }: SiswaManagerPr
               {filtered.length === 0 && (
                 <tr>
                   <td colSpan={3} className="py-8 text-center text-gray-500">
-                    Tidak ada data siswa
+                    Tidak ada data santri
                   </td>
                 </tr>
               )}
@@ -217,7 +217,7 @@ export default function SiswaManager({ initialSiswa, kelasList }: SiswaManagerPr
 
       {/* Modal Tambah/Edit */}
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}
-        title={editingSiswa ? 'Edit Siswa' : 'Tambah Siswa'}>
+        title={editingSiswa ? 'Edit Santri' : 'Tambah Santri'}>
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input
             label="Nama Lengkap"
@@ -249,7 +249,7 @@ export default function SiswaManager({ initialSiswa, kelasList }: SiswaManagerPr
       {/* Modal Upload CSV */}
       <Modal isOpen={isCsvModalOpen} onClose={closeCsvModal} title="Upload Siswa via CSV" size="lg">
         <div className="space-y-4">
-          <div className="p-3 rounded-lg text-sm" style={{ backgroundColor: '#fefdb0', color: '#1b2a4a' }}>
+          <div className="p-3 rounded-lg text-sm" style={{ backgroundColor: '#E0F7FA', color: '#0D47A1' }}>
             <p className="font-semibold mb-1">Format CSV — hanya Nama Lengkap:</p>
             <code className="text-xs block">Nama Lengkap</code>
             <code className="text-xs block">Ahmad Fauzi</code>
@@ -269,7 +269,7 @@ export default function SiswaManager({ initialSiswa, kelasList }: SiswaManagerPr
           <div>
             <label className="text-sm font-medium text-gray-700 block mb-1">File CSV</label>
             <div
-              className="border-2 border-dashed rounded-xl p-6 text-center cursor-pointer hover:border-[#fdf018] transition-colors"
+              className="border-2 border-dashed rounded-xl p-6 text-center cursor-pointer hover:border-[#00BCD4] transition-colors"
               onClick={() => fileInputRef.current?.click()}
             >
               <Upload className="w-8 h-8 mx-auto mb-2 text-gray-400" />
@@ -285,7 +285,7 @@ export default function SiswaManager({ initialSiswa, kelasList }: SiswaManagerPr
                   {csvPreview.filter(r => r.status === 'ok').length} siswa siap diupload
                 </p>
                 {csvDone && (
-                  <span className="flex items-center gap-1 text-xs font-medium" style={{ color: '#1b2a4a' }}>
+                  <span className="flex items-center gap-1 text-xs font-medium" style={{ color: '#0D47A1' }}>
                     <CheckCircle className="w-4 h-4" /> Selesai!
                   </span>
                 )}
@@ -304,7 +304,7 @@ export default function SiswaManager({ initialSiswa, kelasList }: SiswaManagerPr
                         <td className="py-2 px-3">{row.nama || <span className="text-red-400">-</span>}</td>
                         <td className="py-2 px-3">
                           {row.status === 'ok'
-                            ? <span className="flex items-center gap-1 text-[#1b2a4a]"><CheckCircle className="w-3 h-3" /> Siap</span>
+                            ? <span className="flex items-center gap-1 text-[#0D47A1]"><CheckCircle className="w-3 h-3" /> Siap</span>
                             : <span className="flex items-center gap-1 text-red-500"><AlertCircle className="w-3 h-3" /> {row.msg}</span>
                           }
                         </td>

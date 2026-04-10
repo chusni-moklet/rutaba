@@ -15,7 +15,7 @@ interface Props {
 
 const roleLabel: Record<string, string> = {
   admin: 'Admin', superadmin: 'Super Admin',
-  guru: 'Guru / Ustadz', siswa: 'Siswa', orangtua: 'Orang Tua',
+  guru: 'Ustadz/Ustadzah', siswa: 'Santri', orangtua: 'Orang Tua',
 };
 
 export default function GantiPasswordForm({ name, email, role }: Props) {
@@ -70,14 +70,14 @@ export default function GantiPasswordForm({ name, email, role }: Props) {
         <h3 className="font-semibold text-gray-900 mb-4">Informasi Akun</h3>
         <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
           <div className="w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold flex-shrink-0"
-            style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}>
+            style={{ backgroundColor: '#00BCD4', color: '#0D47A1' }}>
             {name.charAt(0).toUpperCase()}
           </div>
           <div>
             <p className="font-semibold text-gray-900">{name}</p>
             <p className="text-sm text-gray-500">{email}</p>
             <span className="text-xs px-2 py-0.5 rounded-full font-medium mt-1 inline-block"
-              style={{ backgroundColor: '#1b2a4a', color: '#fdf018' }}>
+              style={{ backgroundColor: '#0D47A1', color: 'white' }}>
               {roleLabel[role] ?? role}
             </span>
           </div>
@@ -91,7 +91,7 @@ export default function GantiPasswordForm({ name, email, role }: Props) {
 
         {message && (
           <div className={`flex items-center gap-2 p-3 rounded-lg text-sm mb-4 ${
-            message.type === 'success' ? 'bg-[#fefdb0] text-[#1b2a4a]' : 'bg-red-50 text-red-700'
+            message.type === 'success' ? 'bg-[#E0F7FA] text-[#0D47A1]' : 'bg-red-50 text-red-700'
           }`}>
             {message.type === 'success'
               ? <CheckCircle className="w-4 h-4 flex-shrink-0" />
@@ -123,7 +123,7 @@ export default function GantiPasswordForm({ name, email, role }: Props) {
               <div className="mt-1.5 flex items-center gap-1">
                 {[1, 2, 3].map(i => (
                   <div key={i} className="h-1.5 flex-1 rounded-full transition-colors"
-                    style={{ backgroundColor: strength >= i ? (strength === 3 ? '#1b2a4a' : '#fdf018') : '#e5e7eb' }} />
+                    style={{ backgroundColor: strength >= i ? (strength === 3 ? '#0D47A1' : '#00BCD4') : '#e5e7eb' }} />
                 ))}
                 <span className="text-xs text-gray-400 ml-1 w-16">
                   {strength === 1 ? 'Lemah' : strength === 2 ? 'Cukup' : 'Kuat'}

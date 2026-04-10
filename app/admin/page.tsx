@@ -62,9 +62,9 @@ export default async function AdminDashboard() {
   function getRoleBadge(role: string) {
     const map: Record<string, { label: string; bg: string; color: string }> = {
       superadmin: { label: 'Super Admin', bg: '#7c3aed', color: '#ffffff' },
-      admin:      { label: 'Admin',       bg: '#1b2a4a', color: '#fdf018' },
-      guru:       { label: 'Guru',        bg: '#fdf018', color: '#1b2a4a' },
-      siswa:      { label: 'Siswa',       bg: '#dbeafe', color: '#1e40af' },
+      admin:      { label: 'Admin',       bg: '#0D47A1', color: '#ffffff' },
+      guru:       { label: 'Ustadz/Ustadzah', bg: '#00BCD4', color: '#0D47A1' },
+      siswa:      { label: 'Santri',      bg: '#E0F7FA', color: '#0D47A1' },
       orangtua:   { label: 'Ortu',        bg: '#dcfce7', color: '#166534' },
     };
     const s = map[role] ?? { label: role, bg: '#f3f4f6', color: '#374151' };
@@ -80,13 +80,13 @@ export default async function AdminDashboard() {
     <div className="space-y-6">
       <div className="page-header">
         <h1 className="page-title">Dashboard {isSuperAdmin ? 'Super Admin' : 'Admin'}</h1>
-        <p className="page-subtitle">Selamat datang di TahfidzTrack — {formatDate(new Date())}</p>
+        <p className="page-subtitle">Selamat datang di Rutaba Shohibul Qur&apos;an — {formatDate(new Date())}</p>
       </div>
 
       {/* Stats utama */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <StatCard title="Total Siswa" value={stats.total_siswa} icon={Users} color="yellow" subtitle="Terdaftar aktif" />
-        <StatCard title="Total Guru" value={stats.total_guru} icon={Users} color="navy" subtitle="Ustadz/Ustadzah" />
+        <StatCard title="Total Santri" value={stats.total_siswa} icon={Users} color="yellow" subtitle="Terdaftar aktif" />
+        <StatCard title="Total Ustadz/Ustadzah" value={stats.total_guru} icon={Users} color="navy" subtitle="Pengajar aktif" />
         <StatCard title="Setoran Hari Ini" value={stats.total_setoran_hari_ini} icon={BookOpen} color="yellow" subtitle="Ziyadah & Murajaah" />
         <StatCard title="Setoran Minggu Ini" value={stats.total_setoran_minggu_ini} icon={TrendingUp} color="blue" subtitle="7 hari terakhir" />
       </div>
@@ -97,7 +97,7 @@ export default async function AdminDashboard() {
         <StatCard title="Login Minggu Ini" value={loginWeek} icon={Activity} color="navy" subtitle="7 hari terakhir" />
         {Object.entries(roleCount).map(([role, count]) => (
           <div key={role} className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 text-center">
-            <p className="text-2xl font-bold" style={{ color: '#1b2a4a' }}>{count}</p>
+            <p className="text-2xl font-bold" style={{ color: '#0D47A1' }}>{count}</p>
             <p className="text-xs text-gray-500 mt-1 capitalize">Login {role} hari ini</p>
           </div>
         ))}
@@ -125,10 +125,10 @@ export default async function AdminDashboard() {
                       <td className="py-2 px-3">
                         <span className="text-xs px-2 py-0.5 rounded-full font-medium"
                           style={h.status === 'ziyadah'
-                            ? { backgroundColor: '#fdf018', color: '#1b2a4a' }
+                            ? { backgroundColor: '#00BCD4', color: '#0D47A1' }
                             : h.status === 'tasmi'
                             ? { backgroundColor: '#7c3aed', color: 'white' }
-                            : { backgroundColor: '#1b2a4a', color: '#fdf018' }}>
+                            : { backgroundColor: '#0D47A1', color: '#E0F7FA' }}>
                           {h.status === 'ziyadah' ? 'Ziyadah' : h.status === 'tasmi' ? "Tasmi'" : 'Murajaah'}
                         </span>
                       </td>
@@ -154,7 +154,7 @@ export default async function AdminDashboard() {
                 <div key={log.id} className="flex items-center justify-between py-2 border-b border-gray-50">
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
-                      style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}>
+                      style={{ backgroundColor: '#00BCD4', color: '#0D47A1' }}>
                       {(log.name || log.email || '?').charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">

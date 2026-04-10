@@ -64,18 +64,18 @@ export default function GuruManager({ initialGuru }: GuruManagerProps) {
         <div className="flex justify-end mb-6">
           <Button onClick={() => setIsModalOpen(true)}>
             <Plus className="w-4 h-4" />
-            Tambah Guru
+            Tambah Ustadz/Ustadzah
           </Button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {guruList.map(guru => (
-            <div key={guru.id} className="border border-gray-200 rounded-xl p-4 hover:border-[#fdf018] transition-colors">
+            <div key={guru.id} className="border border-gray-200 rounded-xl p-4 hover:border-[#00BCD4] transition-colors">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: '#fdf018' }}>
-                    <span className="font-bold text-sm" style={{ color: '#1b2a4a' }}>
+                    style={{ backgroundColor: '#00BCD4' }}>
+                    <span className="font-bold text-sm" style={{ color: '#0D47A1' }}>
                       {guru.name.charAt(0).toUpperCase()}
                     </span>
                   </div>
@@ -109,7 +109,7 @@ export default function GuruManager({ initialGuru }: GuruManagerProps) {
         </div>
       </Card>
 
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title="Tambah Guru">
+      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title="Tambah Ustadz/Ustadzah">
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
             <div className="p-3 bg-red-50 text-red-700 rounded-lg text-sm">{error}</div>
@@ -143,7 +143,7 @@ export default function GuruManager({ initialGuru }: GuruManagerProps) {
               Batal
             </Button>
             <Button type="submit" loading={loading} className="flex-1">
-              Tambah Guru
+              Tambah Ustadz/Ustadzah
             </Button>
           </div>
         </form>

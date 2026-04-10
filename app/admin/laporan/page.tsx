@@ -33,7 +33,7 @@ export default async function AdminLaporanPage() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total Siswa', value: stats.total_siswa, color: 'text-[#1b2a4a]' },
+          { label: 'Total Siswa', value: stats.total_siswa, color: 'text-[#0D47A1]' },
           { label: 'Total Guru', value: stats.total_guru, color: 'text-blue-600' },
           { label: 'Setoran Hari Ini', value: stats.total_setoran_hari_ini, color: 'text-yellow-600' },
           { label: 'Setoran Minggu Ini', value: stats.total_setoran_minggu_ini, color: 'text-purple-600' },

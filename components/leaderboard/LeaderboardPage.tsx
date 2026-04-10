@@ -8,12 +8,12 @@ export default function LeaderboardPage() {
       {/* Header */}
       <div className="page-header">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl" style={{ backgroundColor: '#fdf018' }}>
-            <Trophy className="w-6 h-6" style={{ color: '#1b2a4a' }} />
+          <div className="p-2 rounded-xl" style={{ backgroundColor: '#00BCD4' }}>
+            <Trophy className="w-6 h-6" style={{ color: '#0D47A1' }} />
           </div>
           <div>
             <h1 className="page-title">Leaderboard Hafalan</h1>
-            <p className="page-subtitle">10 besar siswa terbaik — update realtime</p>
+            <p className="page-subtitle">10 besar santri terbaik — update realtime</p>
           </div>
         </div>
       </div>
@@ -37,10 +37,10 @@ export default function LeaderboardPage() {
           <div className="text-4xl mb-1">🥇</div>
           <div
             className="w-full h-32 rounded-t-xl flex flex-col items-center justify-center gap-1 shadow-lg"
-            style={{ backgroundColor: '#fefdb0', border: '3px solid #fdf018' }}
+            style={{ backgroundColor: '#E0F7FA', border: '3px solid #00BCD4' }}
           >
-            <span className="text-3xl font-black" style={{ color: '#1b2a4a' }}>1</span>
-            <span className="text-xs font-bold" style={{ color: '#1b2a4a' }}>Peringkat 1</span>
+            <span className="text-3xl font-black" style={{ color: '#0D47A1' }}>1</span>
+            <span className="text-xs font-bold" style={{ color: '#0D47A1' }}>Peringkat 1</span>
           </div>
         </div>
 

@@ -20,7 +20,6 @@ export default function LoginForm() {
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
 
-    // Login langsung dari client — cookie otomatis tersimpan di browser
     const supabase = createClient();
     const { data, error: authError } = await supabase.auth.signInWithPassword({
       email,
@@ -46,14 +45,12 @@ export default function LoginForm() {
       return;
     }
 
-    // Ambil role dari tabel users
     const { data: profile } = await supabase
       .from('users')
       .select('role, name')
       .eq('id', data.user.id)
       .single();
 
-    // Catat log login
     await supabase.from('login_log').insert({
       user_id: data.user.id,
       email: data.user.email,
@@ -70,8 +67,6 @@ export default function LoginForm() {
     };
 
     const redirectTo = roleRedirects[profile?.role ?? 'siswa'] ?? '/siswa';
-    
-    // Hard redirect agar middleware bisa baca session dari cookie
     window.location.href = redirectTo;
   }
 
@@ -118,11 +113,10 @@ export default function LoginForm() {
         Masuk
       </Button>
 
-      <div className="mt-4 p-3 bg-gray-50 rounded-lg text-xs text-gray-500 space-y-1">
-        <p className="font-medium" style={{ color: '#1b2a4a' }}>Demo Akun:</p>
-        
-        <p>Orang Tua: orangtua@tahfidztrack.com</p>
-        <p>Password: password123</p>
+      <div className="mt-4 p-3 rounded-lg text-xs text-gray-500 space-y-1" style={{ backgroundColor: '#E0F7FA' }}>
+        <p className="font-medium" style={{ color: '#0D47A1' }}>Akun Login:</p>
+        <p>Admin: admin@rutaba.com</p>
+        <p>Password: rutabapass123</p>
       </div>
     </form>
   );

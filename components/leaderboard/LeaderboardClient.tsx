@@ -98,7 +98,7 @@ export default function LeaderboardClient() {
   }
 
   function getRankBg(rank: number) {
-    if (rank === 1) return 'bg-[#fefdb0] border-[#fdf018] border-2';
+    if (rank === 1) return 'bg-[#E0F7FA] border-[#00BCD4] border-2';
     if (rank === 2) return 'bg-gray-50 border-gray-300 border';
     if (rank === 3) return 'bg-amber-50 border-amber-300 border';
     return 'bg-white border border-gray-100';
@@ -107,7 +107,7 @@ export default function LeaderboardClient() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="animate-spin w-8 h-8 border-4 border-[#fdf018] border-t-transparent rounded-full" />
+        <div className="animate-spin w-8 h-8 border-4 border-[#00BCD4] border-t-transparent rounded-full" />
       </div>
     );
   }
@@ -118,7 +118,7 @@ export default function LeaderboardClient() {
         <p className="text-xs text-gray-400">
           Update terakhir: {lastUpdate.toLocaleTimeString('id-ID')}
           <span className="ml-2 inline-flex items-center gap-1">
-            <span className="w-2 h-2 bg-[#fdf018] rounded-full animate-pulse" />
+            <span className="w-2 h-2 bg-[#00BCD4] rounded-full animate-pulse" />
             Realtime
           </span>
         </p>
@@ -149,7 +149,7 @@ export default function LeaderboardClient() {
             {/* Avatar */}
             <div
               className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold"
-              style={{ backgroundColor: '#1b2a4a', color: '#fdf018' }}
+              style={{ backgroundColor: '#0D47A1', color: '#E0F7FA' }}
             >
               {entry.nama.charAt(0).toUpperCase()}
             </div>
@@ -164,7 +164,7 @@ export default function LeaderboardClient() {
             <div className="flex items-center gap-3 text-right flex-shrink-0">
               <div className="hidden sm:block">
                 <p className="text-xs text-gray-400">Juz</p>
-                <p className="font-bold text-sm" style={{ color: '#1b2a4a' }}>{entry.total_juz}</p>
+                <p className="font-bold text-sm" style={{ color: '#0D47A1' }}>{entry.total_juz}</p>
               </div>
               <div className="hidden sm:block">
                 <p className="text-xs text-gray-400">Setoran</p>
@@ -172,7 +172,7 @@ export default function LeaderboardClient() {
               </div>
               <div>
                 <p className="text-xs text-gray-400">Poin</p>
-                <p className="font-bold text-sm" style={{ color: '#d4c800' }}>
+                <p className="font-bold text-sm" style={{ color: '#00BCD4' }}>
                   ⭐ {entry.total_poin}
                 </p>
               </div>

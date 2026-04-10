@@ -52,8 +52,8 @@ export default async function GuruSiswaPage() {
   return (
     <div className="space-y-6">
       <div className="page-header">
-        <h1 className="page-title">Daftar Siswa</h1>
-        <p className="page-subtitle">Siswa dalam kelompok tahfidz Anda ({siswaWithStats.length} siswa)</p>
+        <h1 className="page-title">Daftar Santri</h1>
+        <p className="page-subtitle">Santri dalam kelompok tahfidz Anda ({siswaWithStats.length} santri)</p>
       </div>
 
       <Card>
@@ -80,13 +80,13 @@ export default async function GuruSiswaPage() {
                     <div className="flex flex-wrap gap-1">
                       {siswa.kelompok?.length > 0 ? siswa.kelompok.map((k: string) => (
                         <span key={k} className="text-xs px-2 py-0.5 rounded-full font-medium"
-                          style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}>
+                          style={{ backgroundColor: '#00BCD4', color: '#0D47A1' }}>
                           {k}
                         </span>
                       )) : <span className="text-gray-400 text-xs">-</span>}
                     </div>
                   </td>
-                  <td className="py-3 px-4 font-semibold" style={{ color: '#1b2a4a' }}>
+                  <td className="py-3 px-4 font-semibold" style={{ color: '#0D47A1' }}>
                     {siswa.total_setoran}
                   </td>
                   <td className="py-3 px-4 font-semibold text-yellow-600">
@@ -95,7 +95,7 @@ export default async function GuruSiswaPage() {
                   <td className="py-3 px-4 text-right">
                     <Link href={`/guru/siswa/${siswa.id}`}
                       className="inline-flex items-center gap-1 text-xs font-medium hover:underline"
-                      style={{ color: '#1b2a4a' }}>
+                      style={{ color: '#0D47A1' }}>
                       <Eye className="w-3 h-3" />
                       Lihat
                     </Link>
@@ -105,7 +105,7 @@ export default async function GuruSiswaPage() {
               {siswaWithStats.length === 0 && (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-gray-400">
-                    Belum ada siswa. Minta admin untuk menambahkan Anda ke kelompok tahfidz.
+                    Belum ada santri. Minta admin untuk menambahkan Anda ke kelompok tahfidz.
                   </td>
                 </tr>
               )}

@@ -5,8 +5,8 @@ import './globals.css';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'TahfidzTrack — MTs Muhammadiyah 1 Malang',
-  description: 'Platform monitoring hafalan Al-Quran MTs Muhammadiyah 1 Malang (MATSAMUTU)',
+  title: 'Rutaba — Rumah Tahfidz Balita Shohibul Qur\'an',
+  description: 'Platform monitoring hafalan Al-Quran Rumah Tahfidz Balita Rutaba Shohibul Qur\'an',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

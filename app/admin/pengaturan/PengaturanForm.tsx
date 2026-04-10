@@ -13,7 +13,7 @@ interface Props {
 
 export default function PengaturanForm({ initialSettings }: Props) {
   const [form, setForm] = useState({
-    nama_sekolah: initialSettings?.nama_sekolah ?? 'MTs MUHAMMADIYAH 1 MALANG',
+    nama_sekolah: initialSettings?.nama_sekolah ?? 'RUTABA SHOHIBUL QUR\'AN',
     alamat_sekolah: initialSettings?.alamat_sekolah ?? '',
     nama_kepala_sekolah: initialSettings?.nama_kepala_sekolah ?? '',
     nip_kepala_sekolah: initialSettings?.nip_kepala_sekolah ?? '',
@@ -45,7 +45,7 @@ export default function PengaturanForm({ initialSettings }: Props) {
             id="nama_sekolah"
             value={form.nama_sekolah}
             onChange={e => setForm(p => ({ ...p, nama_sekolah: e.target.value }))}
-            placeholder="MTs MUHAMMADIYAH 1 MALANG"
+            placeholder="RUTABA SHOHIBUL QUR'AN"
           />
           <Input
             label="Alamat Sekolah"
@@ -60,7 +60,7 @@ export default function PengaturanForm({ initialSettings }: Props) {
               rows={2}
               value={form.kop_tambahan}
               onChange={e => setForm(p => ({ ...p, kop_tambahan: e.target.value }))}
-              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#fdf018]"
+              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#00BCD4]"
               placeholder="Contoh: Terakreditasi A · NSM: 121235730001"
             />
           </div>
@@ -90,12 +90,12 @@ export default function PengaturanForm({ initialSettings }: Props) {
       {/* Preview */}
       <Card>
         <h3 className="font-semibold text-gray-900 mb-4">Preview Kop Surat</h3>
-        <div className="border-b-4 pb-4 text-center" style={{ borderColor: '#1b2a4a' }}>
+        <div className="border-b-4 pb-4 text-center" style={{ borderColor: '#0D47A1' }}>
           <div className="flex items-center justify-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Logo" className="w-14 h-14 object-cover rounded-full" />
+            <img src="/logo.png" alt="Logo" className="w-14 h-14 object-cover rounded-full border-2 border-[#00BCD4]" />
             <div className="text-left">
-              <p className="text-lg font-bold" style={{ color: '#1b2a4a' }}>{form.nama_sekolah}</p>
+              <p className="text-lg font-bold" style={{ color: '#0D47A1' }}>{form.nama_sekolah}</p>
               {form.alamat_sekolah && <p className="text-sm text-gray-600">{form.alamat_sekolah}</p>}
               {form.kop_tambahan && <p className="text-xs text-gray-500">{form.kop_tambahan}</p>}
             </div>
@@ -109,7 +109,7 @@ export default function PengaturanForm({ initialSettings }: Props) {
             {form.nip_kepala_sekolah && <p className="text-xs text-gray-500">NIP: {form.nip_kepala_sekolah}</p>}
           </div>
           <div>
-            <p className="text-gray-500">Guru Pembimbing</p>
+            <p className="text-gray-500">Ustadz/Ustadzah Pembimbing</p>
             <div className="border-b border-gray-400 mt-8 mb-1" />
             <p className="font-semibold text-gray-400">( Sesuai kelompok siswa )</p>
           </div>
@@ -121,7 +121,7 @@ export default function PengaturanForm({ initialSettings }: Props) {
           Simpan Pengaturan
         </Button>
         {saved && (
-          <span className="flex items-center gap-1 text-sm font-medium" style={{ color: '#1b2a4a' }}>
+          <span className="flex items-center gap-1 text-sm font-medium" style={{ color: '#0D47A1' }}>
             <CheckCircle className="w-4 h-4" /> Tersimpan!
           </span>
         )}

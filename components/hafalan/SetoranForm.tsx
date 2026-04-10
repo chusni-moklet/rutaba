@@ -112,7 +112,7 @@ export default function SetoranForm({ siswaList, onSuccess }: SetoranFormProps) 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {message && (
-        <div className={`p-3 rounded-lg text-sm ${message.type === 'success' ? 'bg-[#fefdb0] text-[#1b2a4a]' : 'bg-red-50 text-red-700'}`}>
+        <div className={`p-3 rounded-lg text-sm ${message.type === 'success' ? 'bg-[#E0F7FA] text-[#0D47A1]' : 'bg-red-50 text-red-700'}`}>
           {message.text}
         </div>
       )}
@@ -155,7 +155,7 @@ export default function SetoranForm({ siswaList, onSuccess }: SetoranFormProps) 
       />
 
       {currentSurah && (
-        <div className="p-3 rounded-lg text-xs" style={{ backgroundColor: '#fefdb0', color: '#1b2a4a' }}>
+        <div className="p-3 rounded-lg text-xs" style={{ backgroundColor: '#E0F7FA', color: '#0D47A1' }}>
           <span className="font-semibold">{currentSurah.surah_name}</span>
           {' '}· Total {currentSurah.total_ayat} ayat
           · Dalam Juz {selectedJuz}: ayat {currentSurah.ayat_start}–{currentSurah.ayat_end}
@@ -206,8 +206,8 @@ export default function SetoranForm({ siswaList, onSuccess }: SetoranFormProps) 
         <textarea
           id="catatan"
           rows={3}
-          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#fdf018]"
-          placeholder="Catatan untuk siswa..."
+          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#00BCD4]"
+          placeholder="Catatan untuk santri..."
           {...register('catatan')}
         />
       </div>

@@ -24,8 +24,8 @@ export function WeeklySetoranChart({ data }: ProgressChartProps) {
         <YAxis tick={{ fontSize: 12 }} />
         <Tooltip />
         <Legend />
-        <Bar dataKey="ziyadah" name="Ziyadah" fill="#fdf018" radius={[4, 4, 0, 0]} />
-        <Bar dataKey="murajaah" name="Murajaah" fill="#1b2a4a" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="ziyadah" name="Ziyadah" fill="#00BCD4" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="murajaah" name="Murajaah" fill="#0D47A1" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -43,12 +43,12 @@ export function JuzProgressBar({ completed, total = 30 }: JuzProgressProps) {
     <div className="space-y-2">
       <div className="flex justify-between text-sm">
         <span className="text-gray-600">Progress Hafalan</span>
-        <span className="font-semibold text-[#1b2a4a]">{completed}/{total} Juz</span>
+        <span className="font-semibold text-[#0D47A1]">{completed}/{total} Juz</span>
       </div>
       <div className="w-full bg-gray-100 rounded-full h-3">
         <div
           className="h-3 rounded-full transition-all duration-500"
-          style={{ width: `${percentage}%`, backgroundColor: '#fdf018' }}
+          style={{ width: `${percentage}%`, backgroundColor: '#00BCD4' }}
         />
       </div>
       <p className="text-xs text-gray-500 text-right">{percentage.toFixed(1)}%</p>
@@ -73,9 +73,9 @@ export function NilaiTrendChart({ data }: { data: LineData[] }) {
           type="monotone"
           dataKey="nilai"
           name="Nilai Rata-rata"
-          stroke="#fdf018"
+          stroke="#00BCD4"
           strokeWidth={2}
-          dot={{ fill: '#1b2a4a', r: 4 }}
+          dot={{ fill: '#0D47A1', r: 4 }}
         />
       </LineChart>
     </ResponsiveContainer>

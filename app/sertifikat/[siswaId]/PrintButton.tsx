@@ -23,21 +23,21 @@ export default function PrintButton({ namaSiswa, backUrl }: Props) {
 
   return (
     <div className="no-print sticky top-0 z-50 flex items-center justify-between px-4 py-3 shadow-md"
-      style={{ backgroundColor: '#1b2a4a' }}>
+      style={{ backgroundColor: '#0D47A1' }}>
       <button
         onClick={handleBack}
         className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium"
-        style={{ backgroundColor: '#2C3E6B', color: '#fdf018' }}
+        style={{ backgroundColor: '#1565C0', color: '#E0F7FA' }}
       >
         ← Kembali
       </button>
-      <span className="text-xs font-medium truncate mx-3 max-w-[120px]" style={{ color: '#8FA3C8' }}>
+      <span className="text-xs font-medium truncate mx-3 max-w-[120px]" style={{ color: '#B3E5FC' }}>
         {namaSiswa}
       </span>
       <button
         onClick={handlePrint}
         className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold"
-        style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}
+        style={{ backgroundColor: '#00BCD4', color: '#0D47A1' }}
       >
         🖨️ <span className="hidden sm:inline">Download / </span>Print PDF
       </button>

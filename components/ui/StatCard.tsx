@@ -11,8 +11,8 @@ interface StatCardProps {
 }
 
 const colors = {
-  yellow: { icon: 'text-[#1b2a4a]', iconBg: 'bg-[#fdf018]', text: 'text-[#1b2a4a]' },
-  navy:   { icon: 'text-[#fdf018]', iconBg: 'bg-[#1b2a4a]', text: 'text-[#1b2a4a]' },
+  yellow: { icon: 'text-[#0D47A1]', iconBg: 'bg-[#00BCD4]', text: 'text-[#0D47A1]' },
+  navy:   { icon: 'text-white',     iconBg: 'bg-[#0D47A1]', text: 'text-[#0D47A1]' },
   blue:   { icon: 'text-blue-600',  iconBg: 'bg-blue-100',  text: 'text-blue-600' },
   red:    { icon: 'text-red-600',   iconBg: 'bg-red-100',   text: 'text-red-600' },
 };

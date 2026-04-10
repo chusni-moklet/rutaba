@@ -48,7 +48,7 @@ export default async function GuruLaporanPage() {
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         <Card className="text-center">
-          <p className="text-3xl font-bold text-[#1b2a4a]">{penilaianList?.length ?? 0}</p>
+          <p className="text-3xl font-bold text-[#0D47A1]">{penilaianList?.length ?? 0}</p>
           <p className="text-xs text-gray-500 mt-1">Total Penilaian</p>
         </Card>
         <Card className="text-center">
@@ -76,14 +76,14 @@ export default async function GuruLaporanPage() {
           {topSiswa.map((s, i) => (
             <div key={i} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
               <div className="flex items-center gap-3">
-                <span className="w-6 h-6 bg-[#fefdb0] text-[#1b2a4a] rounded-full flex items-center justify-center text-xs font-bold">
+                <span className="w-6 h-6 bg-[#E0F7FA] text-[#0D47A1] rounded-full flex items-center justify-center text-xs font-bold">
                   {i + 1}
                 </span>
                 <span className="font-medium text-gray-900">{s.nama}</span>
               </div>
               <div className="flex gap-4 text-sm">
                 <span className="text-gray-500">{s.count} setoran</span>
-                <span className="font-semibold text-[#1b2a4a]">Avg: {s.avgScore}</span>
+                <span className="font-semibold text-[#0D47A1]">Avg: {s.avgScore}</span>
               </div>
             </div>
           ))}

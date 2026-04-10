@@ -34,7 +34,7 @@ export default async function OrangtuaLaporanPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
-          { label: 'Total Siswa',       value: stats.total_siswa,            color: '#1b2a4a' },
+          { label: 'Total Siswa',       value: stats.total_siswa,            color: '#0D47A1' },
           { label: 'Total Guru',        value: stats.total_guru,             color: '#2563EB' },
           { label: 'Setoran Hari Ini',  value: stats.total_setoran_hari_ini, color: '#D97706' },
           { label: 'Setoran Minggu Ini',value: stats.total_setoran_minggu_ini, color: '#7C3AED' },

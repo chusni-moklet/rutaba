@@ -46,13 +46,13 @@ export default async function SiswaDashboard() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="page-header">
-          <h1 className="page-title">Assalamu'alaikum, {siswa.nama.split(' ')[0]} 👋</h1>
+          <h1 className="page-title">Assalamu&apos;alaikum, {siswa.nama.split(' ')[0]} 👋</h1>
           <p className="page-subtitle">{formatDate(new Date())} · {(siswa.kelas as any)?.nama_kelas ?? '-'}</p>
         </div>
         <Link
           href={`/sertifikat/${siswa.id}`}
           className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold flex-shrink-0"
-          style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}
+          style={{ backgroundColor: '#00BCD4', color: '#0D47A1' }}
         >
           <Download className="w-4 h-4" />
           <span className="hidden sm:inline">Download Laporan</span>

@@ -10,12 +10,12 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', loading, children, disabled, ...props }, ref) => {
     const variants = {
-      primary: 'bg-[#fdf018] hover:bg-[#d4c800] text-[#1b2a4a] font-semibold',
-      navy: 'bg-[#1b2a4a] hover:bg-[#2C3E6B] text-[#fdf018] font-semibold',
+      primary: 'bg-[#00BCD4] hover:bg-[#0097A7] text-[#0D47A1] font-semibold',
+      navy: 'bg-[#0D47A1] hover:bg-[#1565C0] text-white font-semibold',
       secondary: 'bg-gray-100 hover:bg-gray-200 text-gray-800',
       danger: 'bg-red-600 hover:bg-red-700 text-white',
-      ghost: 'hover:bg-yellow-50 text-[#1b2a4a]',
-      outline: 'border-2 border-[#fdf018] text-[#1b2a4a] hover:bg-[#fefdb0]',
+      ghost: 'hover:bg-cyan-50 text-[#0D47A1]',
+      outline: 'border-2 border-[#00BCD4] text-[#0D47A1] hover:bg-[#E0F7FA]',
     };
 
     const sizes = {
@@ -30,7 +30,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled || loading}
         className={cn(
           'inline-flex items-center justify-center gap-2 rounded-lg transition-colors',
-          'focus:outline-none focus:ring-2 focus:ring-[#fdf018] focus:ring-offset-2',
+          'focus:outline-none focus:ring-2 focus:ring-[#00BCD4] focus:ring-offset-2',
           'disabled:opacity-50 disabled:cursor-not-allowed',
           variants[variant],
           sizes[size],

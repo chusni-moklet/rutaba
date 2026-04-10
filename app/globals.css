@@ -18,10 +18,11 @@
   .page-subtitle {
     @apply text-sm text-gray-500 mt-1;
   }
+  /* Brand: Rutaba Shohibul Qur'an — cyan/biru cerah */
   .btn-brand {
-    @apply bg-[#fdf018] hover:bg-[#d4c800] text-[#1b2a4a] font-semibold;
+    @apply bg-[#00BCD4] hover:bg-[#0097A7] text-white font-semibold;
   }
   .btn-navy {
-    @apply bg-[#1b2a4a] hover:bg-[#2C3E6B] text-[#fdf018] font-semibold;
+    @apply bg-[#0D47A1] hover:bg-[#1565C0] text-white font-semibold;
   }
 }

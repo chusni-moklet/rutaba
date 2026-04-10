@@ -31,10 +31,10 @@ export default async function SiswaBadgePage() {
       </div>
 
       {/* Poin Summary */}
-      <div className="rounded-2xl p-6 text-white" style={{ background: 'linear-gradient(135deg, #1b2a4a 0%, #2C3E6B 100%)' }}>
-        <p className="text-sm" style={{ color: '#fdf018', opacity: 0.9 }}>Total Poin Terkumpul</p>
+      <div className="rounded-2xl p-6 text-white" style={{ background: 'linear-gradient(135deg, #0D47A1 0%, #1565C0 100%)' }}>
+        <p className="text-sm" style={{ color: '#B3E5FC', opacity: 0.9 }}>Total Poin Terkumpul</p>
         <p className="text-5xl font-bold mt-1">⭐ {totalPoin}</p>
-        <p className="text-xs mt-2" style={{ color: '#fdf018', opacity: 0.7 }}>
+        <p className="text-xs mt-2" style={{ color: '#B3E5FC', opacity: 0.7 }}>
           Setiap setoran ziyadah = 10 poin · Murajaah = 5 poin
         </p>
       </div>

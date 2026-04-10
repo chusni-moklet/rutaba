@@ -70,10 +70,10 @@ export default async function GuruDashboard() {
           </CardHeader>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {kelompokList.map(k => (
-              <div key={k.id} className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-[#fdf018] transition-colors">
+              <div key={k.id} className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-[#00BCD4] transition-colors">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ backgroundColor: '#fdf018' }}>
-                  <UsersRound className="w-5 h-5" style={{ color: '#1b2a4a' }} />
+                  style={{ backgroundColor: '#00BCD4' }}>
+                  <UsersRound className="w-5 h-5" style={{ color: '#0D47A1' }} />
                 </div>
                 <div>
                   <p className="font-semibold text-gray-900">{k.nama_kelompok}</p>
@@ -92,7 +92,7 @@ export default async function GuruDashboard() {
           <CardTitle>Setoran Hari Ini</CardTitle>
           <Link href="/guru/setoran"
             className="text-xs font-medium px-3 py-1.5 rounded-lg"
-            style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}>
+            style={{ backgroundColor: '#00BCD4', color: '#0D47A1' }}>
             + Input Baru
           </Link>
         </CardHeader>

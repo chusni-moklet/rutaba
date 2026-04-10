@@ -47,7 +47,7 @@ export default async function SiswaDetailPage({ params }: { params: { id: string
         <Link
           href={`/sertifikat/${params.id}`}
           className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold"
-          style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}
+          style={{ backgroundColor: '#00BCD4', color: '#0D47A1' }}
         >
           <Download className="w-4 h-4" />
           Download Laporan
@@ -57,7 +57,7 @@ export default async function SiswaDetailPage({ params }: { params: { id: string
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <p className="text-sm text-gray-500">Total Setoran</p>
-          <p className="text-3xl font-bold mt-1" style={{ color: '#1b2a4a' }}>{hafalan.length}</p>
+          <p className="text-3xl font-bold mt-1" style={{ color: '#0D47A1' }}>{hafalan.length}</p>
         </Card>
         <Card>
           <p className="text-sm text-gray-500">Juz Selesai</p>
@@ -65,7 +65,7 @@ export default async function SiswaDetailPage({ params }: { params: { id: string
         </Card>
         <Card>
           <p className="text-sm text-gray-500">Total Poin</p>
-          <p className="text-3xl font-bold mt-1" style={{ color: '#d4c800' }}>⭐ {totalPoin}</p>
+          <p className="text-3xl font-bold mt-1" style={{ color: '#00BCD4' }}>⭐ {totalPoin}</p>
         </Card>
       </div>
 

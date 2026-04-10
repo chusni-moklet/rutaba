@@ -37,15 +37,15 @@ export default function SekolahManager({ initialSekolah }: SekolahManagerProps) 
         <div className="flex justify-end mb-6">
           <Button onClick={() => setIsModalOpen(true)}>
             <Plus className="w-4 h-4" />
-            Tambah Sekolah
+            Tambah Lembaga
           </Button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {sekolahList.map(s => (
             <div key={s.id} className="border border-gray-200 rounded-xl p-5 flex items-start gap-4">
-              <div className="p-3 bg-[#fefdb0] rounded-xl">
-                <School className="w-6 h-6 text-[#1b2a4a]" />
+              <div className="p-3 rounded-xl" style={{ backgroundColor: '#E0F7FA' }}>
+                <School className="w-6 h-6" style={{ color: '#0D47A1' }} />
               </div>
               <div>
                 <h3 className="font-semibold text-gray-900">{s.nama_sekolah}</h3>
@@ -59,10 +59,10 @@ export default function SekolahManager({ initialSekolah }: SekolahManagerProps) 
         </div>
       </Card>
 
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title="Tambah Sekolah">
+      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title="Tambah Lembaga">
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input
-            label="Nama Sekolah / TPQ / Pesantren"
+            label="Nama Lembaga / TPQ / Rumah Tahfidz"
             id="nama_sekolah"
             value={formData.nama_sekolah}
             onChange={e => setFormData(p => ({ ...p, nama_sekolah: e.target.value }))}

@@ -14,7 +14,7 @@ interface NavItem {
   href: string;
   label: string;
   icon: React.ElementType;
-  exact?: boolean; // jika true, hanya aktif saat pathname persis sama
+  exact?: boolean;
 }
 
 const navByRole: Record<UserRole, NavItem[]> = {
@@ -22,11 +22,11 @@ const navByRole: Record<UserRole, NavItem[]> = {
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
     { href: '/admin/superadmin', label: 'Super Admin', icon: Settings },
     { href: '/admin/leaderboard', label: 'Leaderboard', icon: Trophy },
-    { href: '/admin/sekolah', label: 'Sekolah', icon: School },
-    { href: '/admin/kelas', label: 'Kelas', icon: BookMarked },
+    { href: '/admin/sekolah', label: 'Lembaga', icon: School },
+    { href: '/admin/kelas', label: 'Kelas / Halaqah', icon: BookMarked },
     { href: '/admin/kelompok', label: 'Kelompok Tahfidz', icon: UsersRound },
-    { href: '/admin/siswa', label: 'Siswa', icon: Users },
-    { href: '/admin/guru', label: 'Guru', icon: Users },
+    { href: '/admin/siswa', label: 'Santri', icon: Users },
+    { href: '/admin/guru', label: 'Ustadz/Ustadzah', icon: Users },
     { href: '/admin/laporan', label: 'Laporan', icon: BarChart3 },
     { href: '/admin/pengaturan', label: 'Pengaturan', icon: Settings },
     { href: '/admin/profil', label: 'Profil & Password', icon: UserCircle },
@@ -34,10 +34,10 @@ const navByRole: Record<UserRole, NavItem[]> = {
   admin: [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
     { href: '/admin/leaderboard', label: 'Leaderboard', icon: Trophy },
-    { href: '/admin/kelas', label: 'Kelas', icon: BookMarked },
+    { href: '/admin/kelas', label: 'Kelas / Halaqah', icon: BookMarked },
     { href: '/admin/kelompok', label: 'Kelompok Tahfidz', icon: UsersRound },
-    { href: '/admin/siswa', label: 'Siswa', icon: Users },
-    { href: '/admin/guru', label: 'Guru', icon: Users },
+    { href: '/admin/siswa', label: 'Santri', icon: Users },
+    { href: '/admin/guru', label: 'Ustadz/Ustadzah', icon: Users },
     { href: '/admin/laporan', label: 'Laporan', icon: BarChart3 },
     { href: '/admin/pengaturan', label: 'Pengaturan', icon: Settings },
     { href: '/admin/profil', label: 'Profil & Password', icon: UserCircle },
@@ -46,7 +46,7 @@ const navByRole: Record<UserRole, NavItem[]> = {
     { href: '/guru', label: 'Dashboard', icon: LayoutDashboard, exact: true },
     { href: '/guru/leaderboard', label: 'Leaderboard', icon: Trophy },
     { href: '/guru/setoran', label: 'Input Setoran', icon: BookOpen },
-    { href: '/guru/siswa', label: 'Daftar Siswa', icon: Users },
+    { href: '/guru/siswa', label: 'Daftar Santri', icon: Users },
     { href: '/guru/laporan', label: 'Laporan', icon: BarChart3 },
     { href: '/guru/profil', label: 'Profil & Password', icon: UserCircle },
   ],
@@ -60,9 +60,17 @@ const navByRole: Record<UserRole, NavItem[]> = {
   ],
   orangtua: [
     { href: '/orangtua', label: 'Leaderboard', icon: Trophy, exact: true },
-    { href: '/orangtua/cari-siswa', label: 'Cari Siswa', icon: Search },
+    { href: '/orangtua/cari-siswa', label: 'Cari Santri', icon: Search },
     { href: '/orangtua/laporan', label: 'Laporan', icon: BarChart3 },
   ],
+};
+
+const ROLE_LABELS: Record<string, string> = {
+  superadmin: 'Super Admin',
+  admin: 'Admin',
+  guru: 'Ustadz/Ustadzah',
+  siswa: 'Santri',
+  orangtua: 'Orang Tua',
 };
 
 interface SidebarProps {
@@ -81,25 +89,25 @@ export default function Sidebar({ role, userName, onClose }: SidebarProps) {
   }
 
   return (
-    <aside className="w-64 flex flex-col h-full" style={{ backgroundColor: '#1b2a4a' }}>
-      {/* Logo + close button mobile */}
-      <div className="p-5 border-b border-[#2C3E6B] flex items-center justify-between">
+    <aside className="w-64 flex flex-col h-full" style={{ backgroundColor: '#0D47A1' }}>
+      {/* Logo */}
+      <div className="p-5 border-b border-[#1565C0] flex items-center justify-between">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+          <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border-2 border-[#00BCD4]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Logo" className="w-full h-full object-cover" />
+            <img src="/logo.png" alt="Logo Rutaba" className="w-full h-full object-cover" />
           </div>
           <div className="min-w-0">
-            <h1 className="font-bold text-xs leading-tight" style={{ color: '#fdf018' }}>
-              MTs MUHAMMADIYAH 1 MALANG
+            <h1 className="font-bold text-xs leading-tight" style={{ color: '#00BCD4' }}>
+              RUTABA SHOHIBUL QUR&apos;AN
             </h1>
-            <p className="text-xs mt-0.5" style={{ color: '#8FA3C8' }}>TahfidzTrack</p>
+            <p className="text-xs mt-0.5" style={{ color: '#B3E5FC' }}>Rumah Tahfidz Balita</p>
           </div>
         </div>
         {onClose && (
           <button
             onClick={onClose}
-            className="lg:hidden p-1 rounded-lg hover:bg-[#2C3E6B] transition-colors flex-shrink-0 ml-2"
+            className="lg:hidden p-1 rounded-lg hover:bg-[#1565C0] transition-colors flex-shrink-0 ml-2"
             aria-label="Tutup menu"
           >
             <X className="w-4 h-4 text-gray-400" />
@@ -109,8 +117,8 @@ export default function Sidebar({ role, userName, onClose }: SidebarProps) {
 
       {/* Role badge */}
       <div className="px-5 py-3">
-        <span className="text-xs px-2 py-1 rounded-full font-medium capitalize" style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}>
-          {role}
+        <span className="text-xs px-2 py-1 rounded-full font-medium" style={{ backgroundColor: '#00BCD4', color: '#0D47A1' }}>
+          {ROLE_LABELS[role] ?? role}
         </span>
       </div>
 
@@ -126,10 +134,10 @@ export default function Sidebar({ role, userName, onClose }: SidebarProps) {
               className={cn(
                 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
                 active
-                  ? 'text-[#1b2a4a]'
-                  : 'text-[#8FA3C8] hover:text-white hover:bg-[#2C3E6B]'
+                  ? 'text-[#0D47A1]'
+                  : 'text-[#B3E5FC] hover:text-white hover:bg-[#1565C0]'
               )}
-              style={active ? { backgroundColor: '#fdf018' } : {}}
+              style={active ? { backgroundColor: '#00BCD4' } : {}}
             >
               <item.icon className="w-4 h-4 flex-shrink-0" />
               {item.label}
@@ -139,22 +147,22 @@ export default function Sidebar({ role, userName, onClose }: SidebarProps) {
       </nav>
 
       {/* User & Logout */}
-      <div className="p-4 border-t border-[#2C3E6B]">
+      <div className="p-4 border-t border-[#1565C0]">
         <div className="flex items-center gap-3 px-3 py-2 mb-2">
-          <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#fdf018' }}>
-            <span className="text-xs font-bold" style={{ color: '#1b2a4a' }}>
+          <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#00BCD4' }}>
+            <span className="text-xs font-bold" style={{ color: '#0D47A1' }}>
               {userName.charAt(0).toUpperCase()}
             </span>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium truncate" style={{ color: '#FFFFFF' }}>{userName}</p>
+            <p className="text-sm font-medium truncate text-white">{userName}</p>
           </div>
         </div>
         <form action={logout}>
           <button
             type="submit"
             className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors hover:bg-red-900/30"
-            style={{ color: '#8FA3C8' }}
+            style={{ color: '#B3E5FC' }}
           >
             <LogOut className="w-4 h-4" />
             Keluar

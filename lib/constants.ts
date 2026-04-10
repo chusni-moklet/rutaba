@@ -135,9 +135,9 @@ export const BADGE_DEFINITIONS = [
 
 export const ROLE_LABELS: Record<string, string> = {
   superadmin: 'Super Admin',
-  admin: 'Admin Sekolah',
-  guru: 'Guru / Ustadz',
-  siswa: 'Siswa',
+  admin: 'Admin Rutaba',
+  guru: 'Ustadz/Ustadzah',
+  siswa: 'Santri',
   orangtua: 'Orang Tua',
 };
 

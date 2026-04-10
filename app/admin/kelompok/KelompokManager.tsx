@@ -153,14 +153,14 @@ export default function KelompokManager({ initialKelompok, siswaList, guruList }
                 <div className="flex items-center justify-between p-4">
                   <div className="flex items-center gap-3 flex-1 min-w-0">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                      style={{ backgroundColor: '#fdf018' }}>
-                      <Users className="w-5 h-5" style={{ color: '#1b2a4a' }} />
+                      style={{ backgroundColor: '#00BCD4' }}>
+                      <Users className="w-5 h-5" style={{ color: '#0D47A1' }} />
                     </div>
                     <div className="min-w-0">
                       <h3 className="font-semibold text-gray-900">{k.nama_kelompok}</h3>
                       <p className="text-xs text-gray-500">
                         Guru: {k.guru?.name ?? 'Belum ditentukan'} ·{' '}
-                        <span className="font-medium" style={{ color: '#1b2a4a' }}>
+                        <span className="font-medium" style={{ color: '#0D47A1' }}>
                           {members.length} siswa
                         </span>
                       </p>
@@ -170,8 +170,8 @@ export default function KelompokManager({ initialKelompok, siswaList, guruList }
                   <div className="flex items-center gap-1 flex-shrink-0">
                     <button
                       onClick={() => openMemberModal(k)}
-                      className="p-1.5 rounded-lg hover:bg-yellow-50 transition-colors text-xs flex items-center gap-1 font-medium"
-                      style={{ color: '#1b2a4a' }}
+                      className="p-1.5 rounded-lg hover:bg-cyan-50 transition-colors text-xs flex items-center gap-1 font-medium"
+                      style={{ color: '#0D47A1' }}
                       title="Kelola anggota"
                     >
                       <UserPlus className="w-4 h-4" />
@@ -203,7 +203,7 @@ export default function KelompokManager({ initialKelompok, siswaList, guruList }
                           <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-gray-50">
                             <div className="flex items-center gap-2 min-w-0">
                               <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
-                                style={{ backgroundColor: '#1b2a4a', color: '#fdf018' }}>
+                                style={{ backgroundColor: '#0D47A1', color: '#00BCD4' }}>
                                 {ks.siswa?.nama?.charAt(0) ?? '?'}
                               </div>
                               <div className="min-w-0">
@@ -256,7 +256,7 @@ export default function KelompokManager({ initialKelompok, siswaList, guruList }
               rows={2}
               value={formData.deskripsi}
               onChange={e => setFormData(p => ({ ...p, deskripsi: e.target.value }))}
-              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#fdf018]"
+              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#00BCD4]"
               placeholder="Keterangan kelompok..."
             />
           </div>
@@ -278,13 +278,13 @@ export default function KelompokManager({ initialKelompok, siswaList, guruList }
       >
         <div className="space-y-4">
           {/* Tambah siswa */}
-          <div className="p-3 rounded-xl border-2" style={{ borderColor: '#fdf018', backgroundColor: '#fefdb0' }}>
-            <p className="text-sm font-semibold mb-3" style={{ color: '#1b2a4a' }}>Tambah Siswa ke Kelompok</p>
+          <div className="p-3 rounded-xl border-2" style={{ borderColor: '#00BCD4', backgroundColor: '#E0F7FA' }}>
+            <p className="text-sm font-semibold mb-3" style={{ color: '#0D47A1' }}>Tambah santri ke Kelompok</p>
             <div className="flex gap-2 mb-2">
               <select
                 value={filterKelas}
                 onChange={e => setFilterKelas(e.target.value)}
-                className="flex-1 text-sm border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fdf018]"
+                className="flex-1 text-sm border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00BCD4]"
               >
                 <option value="">Semua Kelas</option>
                 {kelasOptions.map(k => <option key={k} value={k}>{k}</option>)}
@@ -294,9 +294,9 @@ export default function KelompokManager({ initialKelompok, siswaList, guruList }
               <select
                 value={selectedSiswaId}
                 onChange={e => setSelectedSiswaId(e.target.value)}
-                className="flex-1 text-sm border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fdf018]"
+                className="flex-1 text-sm border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00BCD4]"
               >
-                <option value="">Pilih siswa...</option>
+                <option value="">Pilih santri...</option>
                 {availableSiswa.map(s => (
                   <option key={s.id} value={s.id}>
                     {s.nama} — {(s.kelas as any)?.nama_kelas ?? 'Tanpa kelas'} {s.nis ? `(${s.nis})` : ''}
@@ -326,7 +326,7 @@ export default function KelompokManager({ initialKelompok, siswaList, guruList }
                   <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 border border-gray-100">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
-                        style={{ backgroundColor: '#1b2a4a', color: '#fdf018' }}>
+                        style={{ backgroundColor: '#0D47A1', color: '#00BCD4' }}>
                         {ks.siswa?.nama?.charAt(0) ?? '?'}
                       </div>
                       <div>

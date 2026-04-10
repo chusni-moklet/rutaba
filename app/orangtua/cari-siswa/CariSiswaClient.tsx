@@ -105,8 +105,8 @@ export default function CariSiswaClient() {
             type="text"
             value={query}
             onChange={e => { setQuery(e.target.value); setSelected(null); }}
-            placeholder="Ketik nama siswa..."
-            className="w-full pl-9 pr-10 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fdf018]"
+            placeholder="Ketik nama santri..."
+            className="w-full pl-9 pr-10 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00BCD4]"
             autoComplete="off"
           />
           {query && (
@@ -123,10 +123,10 @@ export default function CariSiswaClient() {
                 <button
                   key={s.id}
                   onClick={() => handleSelect(s)}
-                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-yellow-50 transition-colors text-left border-b border-gray-50 last:border-0"
+                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-cyan-50 transition-colors text-left border-b border-gray-50 last:border-0"
                 >
                   <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0"
-                    style={{ backgroundColor: '#1b2a4a', color: '#fdf018' }}>
+                    style={{ backgroundColor: '#0D47A1', color: '#E0F7FA' }}>
                     {s.nama.charAt(0)}
                   </div>
                   <div>
@@ -140,7 +140,7 @@ export default function CariSiswaClient() {
 
           {showDropdown && results.length === 0 && !loading && query.length > 0 && (
             <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-xl shadow-lg z-20 px-4 py-3 text-sm text-gray-500">
-              Siswa &quot;{query}&quot; tidak ditemukan
+              Santri &quot;{query}&quot; tidak ditemukan
             </div>
           )}
         </div>
@@ -149,7 +149,7 @@ export default function CariSiswaClient() {
       {/* Loading */}
       {loading && !showDropdown && (
         <div className="flex justify-center py-8">
-          <div className="animate-spin w-8 h-8 border-4 border-[#fdf018] border-t-transparent rounded-full" />
+          <div className="animate-spin w-8 h-8 border-4 border-[#00BCD4] border-t-transparent rounded-full" />
         </div>
       )}
 
@@ -160,7 +160,7 @@ export default function CariSiswaClient() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold flex-shrink-0"
-                  style={{ backgroundColor: '#1b2a4a', color: '#fdf018' }}>
+                  style={{ backgroundColor: '#0D47A1', color: '#E0F7FA' }}>
                   {selected.nama.charAt(0)}
                 </div>
                 <div>
@@ -171,7 +171,7 @@ export default function CariSiswaClient() {
               <a
                 href={`/sertifikat/${selected.id}`}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold"
-                style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}
+                style={{ backgroundColor: '#00BCD4', color: '#0D47A1' }}
               >
                 <Download className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Download </span>Laporan
@@ -181,7 +181,7 @@ export default function CariSiswaClient() {
 
           <div className="grid grid-cols-2 gap-3">
             {[
-              { label: 'Juz Selesai', value: `${selected.total_juz}/30`, icon: BookOpen, color: '#1b2a4a' },
+              { label: 'Juz Selesai', value: `${selected.total_juz}/30`, icon: BookOpen, color: '#0D47A1' },
               { label: 'Total Setoran', value: selected.total_setoran, icon: TrendingUp, color: '#2563EB' },
               { label: 'Target Juz', value: selected.target?.target_juz ?? 30, icon: Target, color: '#059669' },
               { label: 'Total Poin', value: `⭐ ${selected.total_poin}`, icon: Star, color: '#D97706' },
@@ -197,7 +197,7 @@ export default function CariSiswaClient() {
             <div className="space-y-2">
               <div className="flex justify-between text-sm">
                 <span className="font-medium text-gray-700">Progress Hafalan</span>
-                <span className="font-bold" style={{ color: '#1b2a4a' }}>
+                <span className="font-bold" style={{ color: '#0D47A1' }}>
                   {selected.total_juz}/{selected.target?.target_juz ?? 30} Juz
                 </span>
               </div>
@@ -205,7 +205,7 @@ export default function CariSiswaClient() {
                 <div className="h-4 rounded-full transition-all duration-700"
                   style={{
                     width: `${Math.min((selected.total_juz / (selected.target?.target_juz ?? 30)) * 100, 100)}%`,
-                    backgroundColor: '#fdf018',
+                    backgroundColor: '#00BCD4',
                   }} />
               </div>
             </div>
@@ -217,7 +217,7 @@ export default function CariSiswaClient() {
               <div className="flex flex-wrap gap-2">
                 {selected.badges.map((badge: any) => (
                   <div key={badge.id} className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium"
-                    style={{ backgroundColor: '#fefdb0', color: '#1b2a4a', border: '1px solid #fdf018' }}>
+                    style={{ backgroundColor: '#E0F7FA', color: '#0D47A1', border: '1px solid #00BCD4' }}>
                     <span>{badge.icon}</span><span>{badge.nama}</span>
                   </div>
                 ))}
@@ -243,7 +243,7 @@ export default function CariSiswaClient() {
                       <div key={h.id} className="flex items-center justify-between p-3 rounded-lg bg-gray-50">
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="text-xs px-2 py-0.5 rounded-full font-medium flex-shrink-0"
-                            style={h.status === 'ziyadah' ? { backgroundColor: '#fdf018', color: '#1b2a4a' } : h.status === 'tasmi' ? { backgroundColor: '#7c3aed', color: 'white' } : { backgroundColor: '#1b2a4a', color: '#fdf018' }}>
+                            style={h.status === 'ziyadah' ? { backgroundColor: '#00BCD4', color: '#0D47A1' } : h.status === 'tasmi' ? { backgroundColor: '#7c3aed', color: 'white' } : { backgroundColor: '#0D47A1', color: '#E0F7FA' }}>
                             {h.status === 'ziyadah' ? 'Z' : h.status === 'tasmi' ? 'T' : 'M'}
                           </span>
                           <div className="min-w-0">
@@ -253,7 +253,7 @@ export default function CariSiswaClient() {
                         </div>
                         <div className="text-right flex-shrink-0 ml-2">
                           {avg !== null && (
-                            <p className="text-sm font-bold" style={{ color: '#1b2a4a' }}>{avg}</p>
+                            <p className="text-sm font-bold" style={{ color: '#0D47A1' }}>{avg}</p>
                           )}
                           <p className="text-xs text-gray-400">{formatDate(h.tanggal)}</p>
                         </div>
@@ -264,7 +264,7 @@ export default function CariSiswaClient() {
                 {selected.hafalan.length > 5 && (
                   <button onClick={() => setShowAllHafalan(!showAllHafalan)}
                     className="mt-3 w-full flex items-center justify-center gap-1 text-sm py-2 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors"
-                    style={{ color: '#1b2a4a' }}>
+                    style={{ color: '#0D47A1' }}>
                     {showAllHafalan
                       ? <><ChevronUp className="w-4 h-4" /> Tampilkan lebih sedikit</>
                       : <><ChevronDown className="w-4 h-4" /> Lihat semua {selected.hafalan.length} setoran</>}

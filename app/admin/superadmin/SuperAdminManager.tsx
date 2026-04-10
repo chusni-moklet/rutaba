@@ -124,22 +124,22 @@ export default function SuperAdminManager({ sekolahList: initialSekolah, adminLi
       <div className="grid grid-cols-2 gap-4">
         <Card>
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-xl" style={{ backgroundColor: '#fdf018' }}>
-              <Building2 className="w-6 h-6" style={{ color: '#1b2a4a' }} />
+            <div className="p-3 rounded-xl" style={{ backgroundColor: '#00BCD4' }}>
+              <Building2 className="w-6 h-6" style={{ color: '#0D47A1' }} />
             </div>
             <div>
-              <p className="text-3xl font-bold" style={{ color: '#1b2a4a' }}>{sekolahList.length}</p>
+              <p className="text-3xl font-bold" style={{ color: '#0D47A1' }}>{sekolahList.length}</p>
               <p className="text-sm text-gray-500">Total Sekolah</p>
             </div>
           </div>
         </Card>
         <Card>
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-xl" style={{ backgroundColor: '#1b2a4a' }}>
-              <Users className="w-6 h-6" style={{ color: '#fdf018' }} />
+            <div className="p-3 rounded-xl" style={{ backgroundColor: '#0D47A1' }}>
+              <Users className="w-6 h-6" style={{ color: '#00BCD4' }} />
             </div>
             <div>
-              <p className="text-3xl font-bold" style={{ color: '#1b2a4a' }}>{adminList.length}</p>
+              <p className="text-3xl font-bold" style={{ color: '#0D47A1' }}>{adminList.length}</p>
               <p className="text-sm text-gray-500">Total Admin</p>
             </div>
           </div>
@@ -159,15 +159,15 @@ export default function SuperAdminManager({ sekolahList: initialSekolah, adminLi
           {sekolahList.map(s => {
             const admins = adminList.filter(a => a.sekolah_id === s.id);
             return (
-              <div key={s.id} className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-[#fdf018] transition-colors">
-                <div className="p-2 rounded-lg flex-shrink-0" style={{ backgroundColor: '#fefdb0' }}>
-                  <School className="w-5 h-5" style={{ color: '#1b2a4a' }} />
+              <div key={s.id} className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-[#00BCD4] transition-colors">
+                <div className="p-2 rounded-lg flex-shrink-0" style={{ backgroundColor: '#E0F7FA' }}>
+                  <School className="w-5 h-5" style={{ color: '#0D47A1' }} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-gray-900">{s.nama_sekolah}</p>
                   {s.alamat && <p className="text-xs text-gray-500 truncate">{s.alamat}</p>}
                   {admins.length > 0 && (
-                    <p className="text-xs mt-0.5" style={{ color: '#1b2a4a' }}>
+                    <p className="text-xs mt-0.5" style={{ color: '#0D47A1' }}>
                       Admin: {admins.map(a => a.name).join(', ')}
                     </p>
                   )}
@@ -192,10 +192,10 @@ export default function SuperAdminManager({ sekolahList: initialSekolah, adminLi
         </CardHeader>
         <div className="space-y-2">
           {adminList.map(admin => (
-            <div key={admin.id} className="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-[#fdf018] transition-colors">
+            <div key={admin.id} className="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-[#00BCD4] transition-colors">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-full flex items-center justify-center font-bold flex-shrink-0"
-                  style={{ backgroundColor: '#fdf018', color: '#1b2a4a' }}>
+                  style={{ backgroundColor: '#00BCD4', color: '#0D47A1' }}>
                   {admin.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="min-w-0">
@@ -204,7 +204,7 @@ export default function SuperAdminManager({ sekolahList: initialSekolah, adminLi
                     <Mail className="w-3 h-3 flex-shrink-0" />{admin.email}
                   </p>
                   {getSekolahName(admin.sekolah_id) ? (
-                    <p className="text-xs font-medium mt-0.5" style={{ color: '#1b2a4a' }}>
+                    <p className="text-xs font-medium mt-0.5" style={{ color: '#0D47A1' }}>
                       🏫 {getSekolahName(admin.sekolah_id)}
                     </p>
                   ) : (
@@ -215,8 +215,8 @@ export default function SuperAdminManager({ sekolahList: initialSekolah, adminLi
               <div className="flex gap-1 flex-shrink-0 ml-2">
                 <button
                   onClick={() => { setAssignAdmin(admin); setAssignSekolahId(admin.sekolah_id ?? ''); setIsAssignModal(true); }}
-                  className="p-1.5 rounded-lg hover:bg-yellow-50 transition-colors"
-                  style={{ color: '#1b2a4a' }}
+                  className="p-1.5 rounded-lg hover:bg-cyan-50 transition-colors"
+                  style={{ color: '#0D47A1' }}
                   title="Assign ke sekolah"
                 >
                   <Link2 className="w-4 h-4" />
@@ -242,7 +242,7 @@ export default function SuperAdminManager({ sekolahList: initialSekolah, adminLi
           <Input label="Nama Sekolah / TPQ / Pesantren" id="nama_sekolah"
             value={sekolahForm.nama_sekolah}
             onChange={e => { setSekolahForm(p => ({ ...p, nama_sekolah: e.target.value })); setSekolahError(''); }}
-            placeholder="MTs Muhammadiyah 1 Malang" required />
+            placeholder="Rutaba Shohibul Qur'an" required />
           <Input label="Alamat" id="alamat"
             value={sekolahForm.alamat}
             onChange={e => setSekolahForm(p => ({ ...p, alamat: e.target.value }))}
