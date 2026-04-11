@@ -114,9 +114,9 @@ export default function LoginForm() {
       </Button>
 
       <div className="mt-4 p-3 rounded-lg text-xs text-gray-500 space-y-1" style={{ backgroundColor: '#E0F7FA' }}>
-        <p className="font-medium" style={{ color: '#0D47A1' }}>Akun Login:</p>
-        <p>Admin: admin@rutaba.com</p>
-        <p>Password: rutabapass123</p>
+        <p className="font-medium" style={{ color: '#0D47A1' }}>Akun Demo Orang Tua:</p>
+        <p>Email: orangtua@rutaba.com</p>
+        <p>Password: rutaba123</p>
       </div>
     </form>
   );
